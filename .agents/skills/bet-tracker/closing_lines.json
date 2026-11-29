@@ -108,5 +108,18 @@
     "side": "over",
     "source": "bettingpros_consensus",
     "vintage": "close"
+  },
+  "20261128-nba-v1-wendel-prop": {
+    "captured_at": "2026-11-28T14:45:01.353150-07:00",
+    "close": {
+      "over": "-149",
+      "under": "+115"
+    },
+    "market": "prop",
+    "minutes_before_start": 15.0,
+    "side": "under",
+    "source": "bettingpros_consensus",
+    "start_source": "event_scheduled",
+    "vintage": "close"
   }
 }
