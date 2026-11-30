@@ -10527,5 +10527,56 @@
     "line_num": 1.5,
     "prop_result": "4 assists",
     "prop_margin": 2.5
+  },
+  {
+    "id": "20261130-nba-v1-luka-prop",
+    "date": "2026-11-30",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Luka Doncic Under 7.5 Assists (LAL @ HOU)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "-121 @ BetRivers",
+    "units": 1,
+    "score": 6.0,
+    "primary_edge": "Cross-book prop gap, 1 assist: BetRivers (and its SugarHouse skin) hang Doncic assists at 7.5 O-112/U-121 (under implied 54.8%) while the market moved off the 7.5 opener (O+100/U-135): FanDuel, DraftKings, BetMGM, Betr and Underdog now deal 6.5 (over -140 to -154), and the venues still at 7.5 charge -150 on the under (Caesars +112/-150, Hard Rock +115/-150). Same-line de-vig fair under 7.5: sportsbooks 56.0-56.5%, exchanges (books 68/75, ~1% hold) 57.5%. Edge about +1.7pp vs sportsbooks, +2.7pp vs exchanges, EV about +3 to +5%. His points and PRA lines fell too (34.5 to 32.5, 49.5 to 46.5: second night of a back-to-back at Houston) and BetRivers repriced his points but not this market. Conflicts (scored -2): BetRivers also shades his rebounds+assists over (13.5 at -132 vs about -111 elsewhere), so this may be its view on his assists and not a lag; season log under 7.5 in 10 of 18 (avg 7.6), which is neutral; star player, not the usual non-star target",
+    "primary_edge_type": "cross_book_gap",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 28186 market 151 (assists)",
+        "status": "usable",
+        "freshness": "2026-11-30 16:04 UTC",
+        "detail": "BetRivers 7.5 O-112/U-121 (upd 15:54 UTC, re-pulled 16:04 UTC still live; SugarHouse identical). At 7.5: Caesars +112/-150; Hard Rock +115/-150; book 39 +110/-160; Fliff +104/-175; books 68/75 +133/-138. At 6.5: FanDuel -154/+116; DraftKings -147/+111; BetMGM -140/+105; Betr -152/+109; Underdog -148/+120; ProphetX -127/+114. PrizePicks 7.0. Consensus 6.5 -147/+111. Pinnacle absent. Same-line de-vig fair under 7.5: sportsbooks 56.0-56.5%, books 68/75 57.5%; entry 54.8%"
+      },
+      {
+        "category": "line_movement_data",
+        "source": "BettingPros /offers opening_line",
+        "status": "usable",
+        "freshness": "2026-11-30 16:04 UTC",
+        "detail": "Opened 7.5 O+100/U-135 (Fanatics 2026-11-30 05:29 UTC); five sportsbooks moved the line to 6.5 and the rest raised the under at 7.5 to -150; BetRivers sits at U-121, cheaper than the opener. Points opened 34.5, now 32.5; PRA 49.5, now 46.5"
+      },
+      {
+        "category": "injury_and_form_data",
+        "source": "ESPN NBA injuries feed + athlete 3945274 game log",
+        "status": "usable",
+        "freshness": "2026-11-30 16:05 UTC",
+        "detail": "No Lakers injury entry for Doncic; Steven Adams (knee) out for Houston. Lakers played Memphis on 2026-11-29 (back-to-back). Season assists: under 7.5 in 10 of 18, avg 7.6, last 8: 5, 9, 7, 7, 8, 8, 8, 6"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "game_time": "5:30 PM",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 7.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
