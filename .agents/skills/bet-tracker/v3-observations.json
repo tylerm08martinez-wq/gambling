@@ -11835,7 +11835,25 @@
    "quote_updated": "2026-12-01 15:56:30",
    "quote_age_min": 3.9,
    "benchmark_max_age_min": 4.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-01T23:15:01.857728+00:00",
+     "minutes_before_start": 45.0,
+     "vintage": "pre-close",
+     "line": 2.5,
+     "odds_side": -104,
+     "odds_other": -133,
+     "fair_p": 0.47177011136204344,
+     "quote_updated": "2026-12-01 23:13:57",
+     "source": "bettingpros_consensus"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-01T23:15:01.857728+00:00",
+    "minutes_before_start": 45.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.023436
   }
  ]
 }
