@@ -11837,23 +11837,23 @@
    "benchmark_max_age_min": 4.7,
    "close": {
     "retail_consensus": {
-     "captured_at": "2026-12-01T23:30:01.535937+00:00",
-     "minutes_before_start": 30.0,
+     "captured_at": "2026-12-01T23:45:01.283223+00:00",
+     "minutes_before_start": 15.0,
      "vintage": "close",
      "line": 2.5,
-     "odds_side": 100,
-     "odds_other": -132,
-     "fair_p": 0.4677419354838709,
-     "quote_updated": "2026-12-01 23:24:34",
+     "odds_side": -105,
+     "odds_other": -128,
+     "fair_p": 0.47708250298923877,
+     "quote_updated": "2026-12-01 23:39:04",
      "source": "bettingpros_consensus"
     },
     "exchange": null,
     "side": "Under",
-    "captured_at": "2026-12-01T23:30:01.535937+00:00",
-    "minutes_before_start": 30.0
+    "captured_at": "2026-12-01T23:45:01.283223+00:00",
+    "minutes_before_start": 15.0
    },
    "realized_clv_exchange_frac": null,
-   "realized_clv_retail_frac": -0.031774
+   "realized_clv_retail_frac": -0.012439
   }
  ]
 }
