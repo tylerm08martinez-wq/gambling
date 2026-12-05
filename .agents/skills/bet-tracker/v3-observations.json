@@ -2079,6 +2079,58 @@
    "errors": [],
    "status": "ok",
    "new_observations": 2
+  },
+  {
+   "scan_date": "2026-12-05",
+   "scanned_at": "2026-12-05T16:00:05Z",
+   "sports": [
+    "NBA",
+    "NFL",
+    "MLB"
+   ],
+   "events_by_sport": {
+    "NBA": 2,
+    "NFL": 0,
+    "MLB": 0
+   },
+   "candidates": 1,
+   "offers_by_market": {
+    "NBA:127": 2,
+    "NBA:128": 2,
+    "NBA:129": 2,
+    "NBA:156": 33,
+    "NBA:157": 34,
+    "NBA:151": 24,
+    "NBA:335": 24,
+    "NBA:336": 31,
+    "NBA:337": 26,
+    "NBA:338": 32,
+    "NFL:1": 0,
+    "NFL:2": 0,
+    "NFL:3": 0,
+    "NFL:103": 0,
+    "NFL:100": 0,
+    "NFL:333": 0,
+    "NFL:104": 0,
+    "NFL:105": 0,
+    "NFL:106": 0,
+    "NFL:107": 0,
+    "NFL:406": 0,
+    "MLB:122": 0,
+    "MLB:175": 0,
+    "MLB:176": 0,
+    "MLB:285": 0,
+    "MLB:405": 0
+   },
+   "requests": 37,
+   "events_started": 0,
+   "markets_scanned": 210,
+   "markets_with_benchmark": 78,
+   "markets_scored": 59,
+   "fetch_failures": 0,
+   "errors": [],
+   "status": "ok",
+   "new_observations": 1
   }
  ],
  "observations": [
@@ -12340,6 +12392,40 @@
    "quote_updated": "2026-12-04 15:57:35",
    "quote_age_min": 2.5,
    "benchmark_max_age_min": 2.3,
+   "close": null
+  },
+  {
+   "id": "v3obs-4233b7b66615a6eb",
+   "scan_date": "2026-12-05",
+   "scanned_at": "2026-12-05T16:00:05Z",
+   "sport": "NBA",
+   "event_id": 29158,
+   "event": "BOS @ DET",
+   "start_utc": "2026-12-06T00:30:00Z",
+   "market_id": 151,
+   "market": "assists",
+   "kind": "prop",
+   "participant": "Neemias Queta",
+   "bet": "Neemias Queta Under 1.5 assists",
+   "line": 1.5,
+   "side": "Under",
+   "selection": "b",
+   "book_id": 18,
+   "book": "BetRivers",
+   "odds": 138,
+   "p_best": 0.420168,
+   "fair_p": 0.442511,
+   "projected_clv": 0.053177,
+   "gate": 0.03,
+   "units_kelly": 1,
+   "benchmark_operators": [
+    38,
+    68,
+    "polymarket"
+   ],
+   "quote_updated": "2026-12-05 15:54:43",
+   "quote_age_min": 5.4,
+   "benchmark_max_age_min": 10.7,
    "close": null
   }
  ]
