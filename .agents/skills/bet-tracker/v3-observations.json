@@ -2183,6 +2183,58 @@
    "errors": [],
    "status": "ok",
    "new_observations": 5
+  },
+  {
+   "scan_date": "2026-12-07",
+   "scanned_at": "2026-12-07T16:00:05Z",
+   "sports": [
+    "NBA",
+    "NFL",
+    "MLB"
+   ],
+   "events_by_sport": {
+    "NBA": 4,
+    "NFL": 1,
+    "MLB": 0
+   },
+   "candidates": 1,
+   "offers_by_market": {
+    "NBA:127": 4,
+    "NBA:128": 4,
+    "NBA:129": 4,
+    "NBA:156": 61,
+    "NBA:157": 60,
+    "NBA:151": 53,
+    "NBA:335": 52,
+    "NBA:336": 57,
+    "NBA:337": 54,
+    "NBA:338": 59,
+    "NFL:1": 1,
+    "NFL:2": 1,
+    "NFL:3": 1,
+    "NFL:103": 2,
+    "NFL:100": 2,
+    "NFL:333": 2,
+    "NFL:104": 14,
+    "NFL:105": 14,
+    "NFL:106": 8,
+    "NFL:107": 7,
+    "NFL:406": 5,
+    "MLB:122": 0,
+    "MLB:175": 0,
+    "MLB:176": 0,
+    "MLB:285": 0,
+    "MLB:405": 0
+   },
+   "requests": 84,
+   "events_started": 0,
+   "markets_scanned": 465,
+   "markets_with_benchmark": 154,
+   "markets_scored": 125,
+   "fetch_failures": 0,
+   "errors": [],
+   "status": "ok",
+   "new_observations": 1
   }
  ],
  "observations": [
@@ -12647,6 +12699,39 @@
    "quote_updated": "2026-12-06 15:55:29",
    "quote_age_min": 4.6,
    "benchmark_max_age_min": 13.4,
+   "close": null
+  },
+  {
+   "id": "v3obs-a928f20650308fe8",
+   "scan_date": "2026-12-07",
+   "scanned_at": "2026-12-07T16:00:05Z",
+   "sport": "NBA",
+   "event_id": 29167,
+   "event": "MIA @ IND",
+   "start_utc": "2026-12-08T00:00:00Z",
+   "market_id": 151,
+   "market": "assists",
+   "kind": "prop",
+   "participant": "Ivica Zubac",
+   "bet": "Ivica Zubac Under 1.5 assists",
+   "line": 1.5,
+   "side": "Under",
+   "selection": "b",
+   "book_id": 45,
+   "book": "Betr",
+   "odds": 157,
+   "p_best": 0.389105,
+   "fair_p": 0.41645,
+   "projected_clv": 0.070276,
+   "gate": 0.03,
+   "units_kelly": 1,
+   "benchmark_operators": [
+    68,
+    "polymarket"
+   ],
+   "quote_updated": "2026-12-07 15:56:33",
+   "quote_age_min": 3.5,
+   "benchmark_max_age_min": 5.9,
    "close": null
   }
  ]
