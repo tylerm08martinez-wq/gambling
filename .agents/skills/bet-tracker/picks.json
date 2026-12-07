@@ -10578,5 +10578,56 @@
     "line_num": 7.5,
     "prop_result": "9 assists",
     "prop_margin": 1.5
+  },
+  {
+    "id": "20261207-nba-v1-herber-prop",
+    "date": "2026-12-07",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Herbert Jones Over 2.5 Rebounds (GSW @ NOR)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "+125 @ BetRivers",
+    "units": 1,
+    "score": 6.8,
+    "primary_edge": "Same-line cross-book price gap, 2.4pp: BetRivers hangs Herbert Jones rebounds 2.5 at O+125/U-175 while the market moved toward the over from the opener (O+115/U-155, Fanatics 01:53 UTC) to O-103/-104 at DraftKings/Caesars/consensus. Same-line de-vig fair over 2.5: median of 7 sportsbooks 46.8% (DK 47.8, theScore 47.9, Hard Rock 46.9, Fanatics 46.5, Betr 45.8), Novig exchange 47.1%; entry 44.4% implied. Edge +2.4pp vs sportsbooks, +2.7pp vs Novig, EV about +5%. Season log: 3+ rebounds in 11 of 21 games (avg 3.0), minutes up to 32-34 in 6 of his last 8. Conflicts (scored -2): Jones did not appear in NOR's Dec 1 or Dec 3 box scores and is not on the injury feed (ESPN lists him Active), so minutes are uncertain; BetRivers is a broad soft outlier with 8% hold on this market; low-count stat",
+    "primary_edge_type": "cross_book_gap",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 29169 market 157 (rebounds)",
+        "status": "usable",
+        "freshness": "2026-12-07 16:03 UTC",
+        "detail": "BetRivers 2.5 O+125/U-175 (upd 15:59 UTC). At 2.5: DraftKings -104/-126; Caesars O-103; theScore -105/-125; Hard Rock +100/-130; Fanatics +100/-135; Betr +102/-141; book 63 -109/-152; book 39 -105/-140; Novig +108/-115; consensus -103/-130. ProphetX 3.5 +235/-320. Pinnacle absent. Same-line de-vig fair over: sportsbooks median 46.8%, Novig 47.1%; entry 44.4%"
+      },
+      {
+        "category": "line_movement_data",
+        "source": "BettingPros /offers opening_line",
+        "status": "usable",
+        "freshness": "2026-12-07 16:03 UTC",
+        "detail": "Opened 2.5 O+115/U-155 (Fanatics 2026-12-07 01:53 UTC); market moved toward the over to O-103/-104; BetRivers at O+125 is longer than the opener"
+      },
+      {
+        "category": "injury_and_form_data",
+        "source": "ESPN NBA injuries feed, athlete 4277813 game log and status, NOR box scores 401910067/401910081",
+        "status": "usable",
+        "freshness": "2026-12-07 16:05 UTC",
+        "detail": "Jones not on injury feed, athlete status Active; absent from NOR box scores Dec 1 (SAC) and Dec 3 (LAL), reason unknown. GSW: Payton II out, Curry questionable/out. Season rebounds 3+ in 11 of 21, avg 3.0; last 8: 2,2,1,2,4,3,6,5"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "game_time": "6:00 PM",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 2.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
