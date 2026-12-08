@@ -10618,16 +10618,16 @@
     "validation_status": "passed",
     "validation_notes": [],
     "game_time": "6:00 PM",
-    "result": null,
-    "units_won_lost": null,
+    "result": "win",
+    "units_won_lost": 1.25,
     "closing_line": null,
     "clv": null,
     "clv_devig": null,
     "clv_pct_pts": null,
-    "final_score": null,
+    "final_score": "GSW 120, NOR 119",
     "game_margin": null,
     "line_num": 2.5,
-    "prop_result": null,
-    "prop_margin": null
+    "prop_result": "3 rebounds",
+    "prop_margin": 0.5
   }
 ]
