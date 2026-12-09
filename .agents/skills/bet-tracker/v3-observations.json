@@ -2287,6 +2287,60 @@
    "errors": [],
    "status": "ok",
    "new_observations": 0
+  },
+  {
+   "scan_date": "2026-12-09",
+   "scanned_at": "2026-12-09T16:00:06Z",
+   "sports": [
+    "NBA",
+    "NFL",
+    "MLB"
+   ],
+   "events_by_sport": {
+    "NBA": 0,
+    "NFL": 0,
+    "MLB": 0
+   },
+   "candidates": 0,
+   "offers_by_market": {
+    "NBA:127": 0,
+    "NBA:128": 0,
+    "NBA:129": 0,
+    "NBA:156": 0,
+    "NBA:157": 0,
+    "NBA:151": 0,
+    "NBA:335": 0,
+    "NBA:336": 0,
+    "NBA:337": 0,
+    "NBA:338": 0,
+    "NFL:1": 0,
+    "NFL:2": 0,
+    "NFL:3": 0,
+    "NFL:103": 0,
+    "NFL:100": 0,
+    "NFL:333": 0,
+    "NFL:104": 0,
+    "NFL:105": 0,
+    "NFL:106": 0,
+    "NFL:107": 0,
+    "NFL:406": 0,
+    "MLB:122": 0,
+    "MLB:175": 0,
+    "MLB:176": 0,
+    "MLB:285": 0,
+    "MLB:405": 0
+   },
+   "requests": 3,
+   "events_started": 0,
+   "markets_scanned": 0,
+   "markets_with_benchmark": 0,
+   "markets_scored": 0,
+   "fetch_failures": 0,
+   "errors": [
+    "no events for any of NBA, NFL, MLB on 2026-12-09 (events feed outage?)"
+   ],
+   "status": "failed",
+   "new_observations": 0
   }
  ],
  "observations": [
