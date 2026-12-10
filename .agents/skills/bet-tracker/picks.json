@@ -10629,5 +10629,56 @@
     "line_num": 2.5,
     "prop_result": "3 rebounds",
     "prop_margin": 0.5
+  },
+  {
+    "id": "20261210-nba-v1-derric-prop",
+    "date": "2026-12-10",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Derrick Jones Jr. Under 3.5 Rebounds (HOU @ LAC)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "+139 @ Betr",
+    "units": 1,
+    "score": 6.8,
+    "primary_edge": "Same-line cross-book price gap, 3.1pp: Betr hangs Derrick Jones Jr. rebounds 3.5 at U+139/O-196 while other books sit U-105 to U+116 and exchanges U+117 to +122. Same-line de-vig fair under 3.5: books median 44.9%, Novig/ProphetX 45.0-45.6%; entry 41.8% implied, EV about +7%. Market is flat from the opener (U+105) and Betr is level on his P+R, so the rung is isolated. Conflicts (scored -2): Betr is past the market rather than lagging a move, and Jones has 4+ rebounds in 13 of 21 games",
+    "primary_edge_type": "cross_book_gap",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 29181 market 157 (rebounds)",
+        "status": "usable",
+        "freshness": "2026-12-10 16:04 UTC",
+        "detail": "Betr 3.5 O-196/U+139 (upd 15:59 UTC). Unders at 3.5: DraftKings +116; Hard Rock +115; Caesars +110; BetRivers +105; Fanatics +100; BetMGM -105; Novig +117; ProphetX +117; Kalshi +122. Pinnacle absent. Same-line de-vig fair under: books median 44.9%, exchanges 45.0-45.6%; entry 41.8%"
+      },
+      {
+        "category": "line_movement_data",
+        "source": "BettingPros /offers opening_line",
+        "status": "usable",
+        "freshness": "2026-12-10 16:04 UTC",
+        "detail": "Opened 3.5 O-140/U+105 (Fanatics 2026-12-09 20:54 UTC); consensus now O-138/U+105, flat. Betr alone moved to O-196. Betr is level with the market on Jones P+R (12.5) and within about 2pp on nearly every other rebound line in the game"
+      },
+      {
+        "category": "injury_and_form_data",
+        "source": "ESPN NBA injuries feed, athlete 3936099 game log",
+        "status": "usable",
+        "freshness": "2026-12-10 16:04 UTC",
+        "detail": "Jones not on injury feed; Niederhauser (2.8 reb/g, missed last four) questionable. Season: 3 or fewer rebounds in 8 of 21, last three: 5 (Dec 7), 7 (Dec 3), 3 (Dec 2)"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "game_time": "8:30 PM",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 3.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
