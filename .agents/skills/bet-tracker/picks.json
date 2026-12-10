@@ -10680,5 +10680,56 @@
     "line_num": 3.5,
     "prop_result": null,
     "prop_margin": null
+  },
+  {
+    "id": "20261210-nfl-v1-tommy-prop",
+    "date": "2026-12-10",
+    "model": "v1-trends",
+    "sport": "NFL",
+    "bet": "Tommy DeVito Over 16.5 Pass Completions (MIN @ NE)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "-118 @ FanDuel",
+    "units": 1,
+    "score": 7.6,
+    "primary_edge": "Cross-book prop gap, 2.0 completions: FanDuel hangs DeVito at 16.5 while DraftKings, Caesars, theScore, Hard Rock, Fanatics, Betr, ProphetX and Kalshi sit at 18.5 and BetMGM at 17.5. De-vig over is about 47% at 18.5 and 54.5% at BetMGM 17.5, so about 61% inferred at 16.5 vs 54.1% implied entry. BettingPros projection 18.1. Conflicts (scored -2): FanDuel cut its own 18.5 opener to 16.5 and is lowest on attempts (26.5), so this may be a FanDuel view rather than a stale number",
+    "primary_edge_type": "cross_book_gap",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NFL event 22158 market 100 (pass completions)",
+        "status": "usable",
+        "freshness": "2026-12-10 16:05 UTC",
+        "detail": "FanDuel 16.5 O-118/U-112 (upd 15:53 UTC). BetMGM 17.5 O-140/U+105. At 18.5: DraftKings -101/-126; Caesars +100/-132; theScore +100/-130; Hard Rock +100/-130; Fanatics -110/-120; Betr -104/-132; ProphetX +107/-134; Kalshi +113/-122. De-vig over: about 47% at 18.5, 54.5% at 17.5 (BetMGM), inferred about 61% at 16.5; entry 54.1%. Pinnacle absent"
+      },
+      {
+        "category": "line_movement_data",
+        "source": "BettingPros /offers opening_line",
+        "status": "usable",
+        "freshness": "2026-12-10 16:05 UTC",
+        "detail": "FanDuel opened 18.5 O-128/U-104 on Dec 7 and has cut to 16.5; market still 18.5 with juice to the under. FanDuel is also lowest on attempts (26.5 vs 27.5)"
+      },
+      {
+        "category": "injury_and_form_data",
+        "source": "ESPN NFL game log 4240391 and injuries feed; BettingPros projection; open-meteo Foxborough forecast",
+        "status": "usable",
+        "freshness": "2026-12-10 16:05 UTC",
+        "detail": "DeVito starting (Maye out), full practice, no designation. Completions in last three games with 20+ attempts: 19, 17, 12. BP projection 18.09 completions, 28 attempts. Forecast dry, wind about 5 mph, gusts 10-12"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "game_time": "6:15 PM",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 16.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
