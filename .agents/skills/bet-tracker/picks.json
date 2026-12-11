@@ -10720,16 +10720,16 @@
     "validation_status": "passed",
     "validation_notes": [],
     "game_time": "6:15 PM",
-    "result": null,
-    "units_won_lost": null,
+    "result": "loss",
+    "units_won_lost": -1.0,
     "closing_line": null,
     "clv": null,
     "clv_devig": null,
     "clv_pct_pts": null,
-    "final_score": null,
+    "final_score": "MIN 10, NE 9",
     "game_margin": null,
     "line_num": 16.5,
-    "prop_result": null,
-    "prop_margin": null
+    "prop_result": "16 completions (16/33, 163 yds)",
+    "prop_margin": -0.5
   }
 ]
