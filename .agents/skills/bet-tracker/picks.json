@@ -10669,17 +10669,17 @@
     "validation_status": "passed",
     "validation_notes": [],
     "game_time": "8:30 PM",
-    "result": null,
-    "units_won_lost": null,
+    "result": "loss",
+    "units_won_lost": -1.0,
     "closing_line": null,
     "clv": null,
     "clv_devig": null,
     "clv_pct_pts": null,
-    "final_score": null,
+    "final_score": "HOU 127, LAC 113",
     "game_margin": null,
     "line_num": 3.5,
-    "prop_result": null,
-    "prop_margin": null
+    "prop_result": "6",
+    "prop_margin": 2.5
   },
   {
     "id": "20261210-nfl-v1-tommy-prop",
