@@ -10731,5 +10731,63 @@
     "line_num": 16.5,
     "prop_result": "16 completions (16/33, 163 yds)",
     "prop_margin": -0.5
+  },
+  {
+    "id": "20261216-nba-v1-santi-prop",
+    "date": "2026-12-16",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Santi Aldama Under 9.5 Points (DAL @ BKN)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "-125 @ Fanatics",
+    "units": 1,
+    "score": 6.6,
+    "primary_edge": "Cross-book price gap on the same line: Fanatics still deals Aldama U9.5 pts at its -125 opener while every exchange repriced toward the under (Novig U-156, ProphetX U-172, Kalshi U-144). Exchange de-vig P(under 9.5) ~58.0% vs 55.6% needed (+2.4pp, ~+4% EV); DFS 8.5 rungs (~51% over 8.5) imply ~57% under 9.5. Under 9.5 hit in 11 of his last 15 games.",
+    "primary_edge_type": "cross_book_gap",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 28247 market 156 (points)",
+        "status": "usable",
+        "freshness": "2026-12-16 15:57 UTC",
+        "detail": "Fanatics 9.5 O-105/U-125 (upd 15:51 UTC, unchanged since 08:39 UTC open); theScore 9.5 O+100 (over only); Novig 9.5 +133/-156; ProphetX 9.5 +119/-172; Kalshi(68) 9.5 +133/-144; Underdog 8.5 -115/-115; PrizePicks 8.5 -118; book63 8.5 -133/-123; book39 8.5 -125/-115; consensus 9.5 -102/-125; Pinnacle absent"
+      },
+      {
+        "category": "line_movement_data",
+        "source": "BettingPros /offers opening_line",
+        "status": "usable",
+        "freshness": "2026-12-16 15:57 UTC",
+        "detail": "Opened 9.5 O-105/U-125 (Fanatics 2026-12-16 08:39 UTC); exchanges now -144 to -172 on the under; Fanatics price lagging at opener"
+      },
+      {
+        "category": "player_game_log",
+        "source": "ESPN gamelog athlete 4593125 season 2027",
+        "status": "usable",
+        "freshness": "2026-12-16",
+        "detail": "Last 15: 3,10,5,0,17,6,3,9,0,0,7,3,10,12,8 pts; 10+ in 4/15; minutes 2-32 (volatile); played 15 min Dec 15 (back-to-back)"
+      },
+      {
+        "category": "injury_report",
+        "source": "ESPN NBA injuries feed",
+        "status": "usable",
+        "freshness": "2026-12-16",
+        "detail": "DAL: P.J. Washington (finger) doubtful, Kyrie Irving (thumb) questionable, Lively out; BKN: Sharpe probable"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "game_time": "5:30 PM AZ",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 9.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
