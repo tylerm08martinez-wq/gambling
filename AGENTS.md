@@ -143,6 +143,7 @@ Tabs:
 - Install or repair the Mac jobs: `bash scripts/install-mac-jobs.sh`. Edit the plists in `scripts/launchd/`, not the installed copies.
 - A finished run pushes `scripts/.last-run-status.json`, even with 0 picks. An old date there means runs are failing, not that nothing was worth betting. The alarm is not a GitHub workflow because GitHub's failure emails have not reached Tyler since June 2026.
 - Closing lines missing: `python3 .agents/skills/bet-tracker/tracker.py backfill-clv --days 14` reads them back from the feed (add `--apply` to write; ADR 0012). Never query BettingPros in parallel: it blocks the IP, and the picks run needs it.
+- **V3 trial running from 2026-12-29 (ADR 0014):** NBA props, watched, never bet. Progress: `python3 scripts/v3_trial.py`. Do not change its rules or compute its result early. The nightly alarm announces the verdict.
 - Scripts must run on both macOS and Ubuntu: no `flock` or `timeout` (`tests/test_runner_reliability.py` checks).
 
 Manage routines: https://claude.ai/code/routines
