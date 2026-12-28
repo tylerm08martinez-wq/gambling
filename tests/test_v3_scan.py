@@ -333,7 +333,7 @@ class TestRunner(unittest.TestCase):
     def test_scan_runs_before_the_agent_and_cannot_abort_the_picks_run(self):
         lines = self.SCRIPT.splitlines()
         scan = next(i for i, l in enumerate(lines) if "v3_scan.py" in l and "--apply" in l)
-        agent = next(i for i, l in enumerate(lines) if l.startswith("claude -p"))
+        agent = next(i for i, l in enumerate(lines) if "claude -p \"$PROMPT\"" in l)
         self.assertLess(scan, agent)
         # Run as an `if` condition so `set -e` can't kill the run on a scan failure.
         self.assertTrue(lines[scan].lstrip().startswith("if "), lines[scan])

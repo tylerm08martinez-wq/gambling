@@ -1,0 +1,4 @@
+# The one machine that runs the scheduled betting jobs, as printed by `uname -s`:
+# Darwin = the Mac, Linux = the PC (WSL). Any other machine stands down, so the two
+# never double-post. To move the jobs, change the word below and push.
+Darwin

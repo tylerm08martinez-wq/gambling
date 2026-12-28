@@ -13,7 +13,6 @@ __pycache__/
 # Daily-picks runner local artifacts (home PC)
 scripts/.run-daily-picks.log
 scripts/.last-run-date
-scripts/.last-run-status.json
 scripts/.LAST-RUN-FAILED
 scripts/.capture-closes.log
 scripts/.CAPTURE-FAILED

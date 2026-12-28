@@ -1,14 +1,28 @@
 #!/bin/bash
-# run-daily-picks — runs the V1-Trends + V2-Sharp betting routine on the HOME PC
-# (residential IP), because BettingPros (the cross-book props source = Primary Edge)
-# 403s from datacenter/cloud IPs (ADR 0006). Schedule this ~9am AZ via launchd
-# (macOS) or Task Scheduler (Windows git-bash). The skills handle their own
-# tracker.py logging, git push, and #bet-picks Slack post.
+# run-daily-picks — runs the V1-Trends + V2-Sharp betting routine from a home
+# (residential) IP, because BettingPros (the cross-book props source = Primary Edge)
+# 403s from datacenter/cloud IPs (ADR 0006). The skills handle their own tracker.py
+# logging, git push, and #bet-picks Slack post.
+#
+# Which machine runs it: scripts/runner-host (see there). On the Mac, launchd starts it
+# at 9:00 and again through the afternoon; once a run succeeds, later starts skip.
+# Install or repair the Mac jobs: bash scripts/install-mac-jobs.sh
+#
+#   --check   test everything a run needs and change nothing (no picks, commits or Slack)
+#   FORCE_RUN=1   ignore the 09:00-16:59 AZ window
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
+
+CHECK_ONLY=0
+[ "${1:-}" = "--check" ] && CHECK_ONLY=1
+
+# Always use the stored Claude login. An ANTHROPIC_API_KEY in the environment wins over
+# it and bills API credits, and an empty balance fails every run ("Credit balance is too
+# low", 2026-06-03, 53 days).
+unset ANTHROPIC_API_KEY
 
 LOG="$PROJECT_DIR/scripts/.run-daily-picks.log"
 STAMP="$PROJECT_DIR/scripts/.last-run-date"
@@ -32,6 +46,7 @@ STAMP="$PROJECT_DIR/scripts/.last-run-date"
 notify_failure() {
   local msg="$1"
   local delivered=0
+  echo "ALERT: $msg" >> "$LOG"
 
   # 1. Slack incoming webhook — preferred; the only channel that reaches you off-machine.
   local hook_file="$HOME/.config/bet-picks/slack-webhook"
@@ -52,6 +67,12 @@ notify_failure() {
       [Windows.UI.Notifications.ToastNotification]::new(\$t))
   " >/dev/null 2>&1 && delivered=1
 
+  # 2b. macOS notification. The text goes in as an argument, so quotes in it are safe.
+  if command -v osascript >/dev/null 2>&1; then
+    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Daily Bet Picks"' \
+      -e 'end run' "$msg" >/dev/null 2>&1 && delivered=1
+  fi
+
   # 3. Sentinel file — last resort, always works, and gives any later run/dashboard
   #    something durable to read. Cleared on the next successful run.
   printf '%s\n' "$msg" > "$PROJECT_DIR/scripts/.LAST-RUN-FAILED"
@@ -60,14 +81,49 @@ notify_failure() {
 }
 on_exit() {
   local rc=$?
-  if [ "$rc" -ne 0 ]; then
+  if [ "$rc" -ne 0 ] && [ "$CHECK_ONLY" -eq 0 ]; then
     notify_failure "🚨 Daily Bet Picks FAILED on $(hostname) at $(date '+%Y-%m-%d %H:%M %Z') (exit $rc). No picks posted today — check scripts/.run-daily-picks.log."
   fi
 }
 trap on_exit EXIT
 # ---------------------------------------------------------------------------
 
+# perl, not flock(1)/timeout(1): macOS has neither, and without them the lock silently
+# did nothing there. perl ships with both macOS and Ubuntu.
+# The lock belongs to the shell's open fd 9, so it outlives the perl process.
+lock_fd9() {  # $1 = seconds to wait
+  perl -e 'use Fcntl ":flock"; open(my $f, ">&=", 9) or exit 1; alarm shift; exit(flock($f, LOCK_EX) ? 0 : 1)' "$1"
+}
+run_with_timeout() {  # $1 = seconds, rest = command
+  perl -e 'alarm shift; exec @ARGV or exit 127' "$@"
+}
+
+runner_host_ok() {
+  [ ! -f "$PROJECT_DIR/scripts/runner-host" ] \
+    || [ "$(grep -v '^#' "$PROJECT_DIR/scripts/runner-host" | tr -d '[:space:]')" = "$(uname -s)" ]
+}
+
+if [ "$CHECK_ONLY" -eq 1 ]; then
+  bad=0
+  check() {  # $1 = label, rest = command
+    local label="$1"; shift
+    if "$@" >/dev/null 2>&1; then echo "✅ $label"; else echo "❌ $label"; bad=1; fi
+  }
+  slack_ok() { run_with_timeout 90 claude mcp list 2>/dev/null | grep -i slack | grep -q Connected; }
+  claude_ok() { run_with_timeout 120 claude -p 'Reply with exactly: READY' --dangerously-skip-permissions 2>/dev/null | grep -q READY; }
+  check "this machine is the runner (scripts/runner-host)" runner_host_ok
+  check "BettingPros reachable" python3 "$PROJECT_DIR/.agents/skills/bet-tracker/bettingpros.py" props NBA
+  check "GitHub push works (dry run)" git push --dry-run origin HEAD
+  check "Claude answers without a terminal" claude_ok
+  check "Slack connector connected" slack_ok
+  exit "$bad"
+fi
+
 echo "=== $(date '+%Y-%m-%d %H:%M %Z') run-daily-picks ===" | tee -a "$LOG"
+
+if ! runner_host_ok; then
+  echo "ℹ️  scripts/runner-host names another machine — standing down." | tee -a "$LOG"; exit 0
+fi
 
 # Idempotence guard: don't run twice for the same AZ date (the skills also dedup
 # via their Step 0, but this avoids wasted headless runs on a re-fire).
@@ -78,6 +134,20 @@ echo "=== $(date '+%Y-%m-%d %H:%M %Z') run-daily-picks ===" | tee -a "$LOG"
 TODAY="$(TZ='MST7' date +%F)"
 if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$TODAY" ]; then
   echo "✅ Already ran for $TODAY — skipping." | tee -a "$LOG"; exit 0
+fi
+
+# launchd starts a missed job when the Mac next wakes, which can be late at night.
+HOUR="$(TZ='MST7' date +%H)"
+if [ "${FORCE_RUN:-0}" != "1" ] && { [ "$((10#$HOUR))" -lt 9 ] || [ "$((10#$HOUR))" -gt 16 ]; }; then
+  echo "ℹ️  Outside 09:00-16:59 AZ — not running." | tee -a "$LOG"; exit 0
+fi
+
+# This checkout is shared with interactive sessions. Left on a feature branch, the pull
+# below would rebase that branch and today's picks would be committed to it.
+if [ "$(git symbolic-ref -q --short HEAD || true)" != "main" ]; then
+  if ! git checkout -q main 2>&1 | tee -a "$LOG"; then
+    echo "❌ checkout is not on main and could not switch — aborting" | tee -a "$LOG"; exit 1
+  fi
 fi
 
 # Fail loud if the BettingPros props feed isn't reachable from THIS host — if it
@@ -92,20 +162,16 @@ fi
 # Held around this script's two git sections only — the pull + CLV backfill
 # commit/push, and the V3 observations commit + push + rebase retry — and released
 # BEFORE the long claude step, so captures for 9:15-10:00 starts (NFL Sunday 10am
-# kickoffs) are not skipped. capture-closes waits for nothing (flock -n); this side
-# waits up to 10 minutes, longer than capture's own 300s timeout. No flock (stock
-# macOS) = run unlocked, as before. The lock lives on fd 9 and also drops on exit.
+# kickoffs) are not skipped. capture-closes waits for nothing; this side waits
+# up to 10 minutes, longer than capture's own 300s timeout. The lock lives on fd 9 and
+# also drops on exit.
 TRACKER_LOCK="$PROJECT_DIR/scripts/.tracker.lock"
 tracker_lock_take() {  # $1 = what is about to run, for the log
-  if command -v flock >/dev/null 2>&1; then
-    exec 9>"$TRACKER_LOCK"
-    if ! flock -w 600 9; then
-      echo "❌ scripts/.tracker.lock still held after 10 min — aborting before $1" | tee -a "$LOG"
-      exec 9>&-
-      return 1
-    fi
-  else
-    echo "⚠️  flock not found — $1 runs without scripts/.tracker.lock" | tee -a "$LOG"
+  exec 9>"$TRACKER_LOCK"
+  if ! lock_fd9 600; then
+    echo "❌ scripts/.tracker.lock still held after 10 min — aborting before $1" | tee -a "$LOG"
+    exec 9>&-
+    return 1
   fi
 }
 tracker_lock_release() {
@@ -120,6 +186,11 @@ tracker_lock_take "git pull" || exit 1
 # You have unstaged changes" and takes the whole run with it - which is exactly
 # what happened every day from 2026-07-27 to 2026-08-21.
 git pull --rebase --autostash origin main 2>&1 | tee -a "$LOG"
+
+# The pull may have just handed the job to another machine.
+if ! runner_host_ok; then
+  echo "ℹ️  scripts/runner-host now names another machine — standing down." | tee -a "$LOG"; exit 0
+fi
 
 # Backfill realized CLV on YESTERDAY's now-settled player props from the BettingPros
 # consensus close. This MUST run here (residential IP) — BettingPros 403s the datacenter,
@@ -180,6 +251,8 @@ PROMPT_HEAD='You are the Daily Bet Picks agent. Generate today'\''s betting pick
 2. Then read .agents/skills/sports-betting-sharp/SKILL.md in full and execute it the same way (run AFTER V1 so it respects the shared daily cap).
 '
 PROMPT_TAIL='Finally, verify all pushes landed on origin/main; retry any missing push. Print a summary of pick counts and cap usage. 0 picks is a valid outcome.
+
+This may be a retry of a run that stopped partway today. Before logging or posting, check picks.json and #bet-picks for today'\''s V1 and V2 cards: finish only what is missing, and never post a card twice.
 
 Do NOT fabricate games/lines/odds. Do NOT lower the bar to fill the card. Do NOT edit picks.json by hand. Do NOT commit anything but tracker-managed files.'
 
@@ -253,7 +326,9 @@ tracker_lock_release
 # Headless/unattended: no TTY to approve tool prompts, so skip permission prompts.
 # Safe here — this is your own machine running your own repo's skills, which have
 # their own guardrails (never hand-edit picks.json, fail-loud, tracker-only commits).
-claude -p "$PROMPT" --dangerously-skip-permissions 2>&1 | tee -a "$LOG"
+# The time limit matters: a hung run never exits, so it never alerts, and launchd will not
+# start the next one while it lives.
+run_with_timeout 5400 claude -p "$PROMPT" --dangerously-skip-permissions 2>&1 | tee -a "$LOG"
 
 # --- Success heartbeat ------------------------------------------------------
 # Without this, "0 picks today" (a valid outcome), "the agent crashed", and "the PC
@@ -273,8 +348,22 @@ except Exception:
 
 rm -f "$PROJECT_DIR/scripts/.LAST-RUN-FAILED"
 cat > "$PROJECT_DIR/scripts/.last-run-status.json" <<JSON
-{"date":"$TODAY","completed_at":"$(date '+%Y-%m-%dT%H:%M:%S%z')","host":"$(hostname)","status":"ok","picks_logged":"$PICKS_TODAY","unpushed_commits":"$UNPUSHED"}
+{"date":"$TODAY","completed_at":"$(date '+%Y-%m-%dT%H:%M:%S%z')","host":"$(uname -s)","status":"ok","picks_logged":"$PICKS_TODAY","unpushed_commits":"$UNPUSHED"}
 JSON
+
+# The heartbeat goes to GitHub, where .github/workflows/heartbeat.yml checks it. That is
+# the only alarm that still works when this whole machine is off.
+STATUS_FILE="scripts/.last-run-status.json"
+if tracker_lock_take "the heartbeat commit"; then
+  git add -f -- "$STATUS_FILE"
+  git commit -m "chore: daily run heartbeat $TODAY" -- "$STATUS_FILE" 2>&1 | tee -a "$LOG" || true
+  if ! git push origin main 2>&1 | tee -a "$LOG"; then
+    { git pull --rebase --autostash origin main && git push origin main; } 2>&1 | tee -a "$LOG" \
+      || git rebase --abort 2>/dev/null || true
+  fi
+  tracker_lock_release
+fi
+UNPUSHED="$(git rev-list --count origin/main..main 2>/dev/null || echo '?')"
 
 if [ "$UNPUSHED" != "0" ] && [ "$UNPUSHED" != "?" ]; then
   notify_failure "⚠️ Daily Bet Picks completed on $(hostname) but $UNPUSHED commit(s) are UNPUSHED — dashboard will serve stale data."
