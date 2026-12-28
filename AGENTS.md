@@ -136,14 +136,13 @@ Tabs:
 |---------|----------|---------|-----|
 | Daily Bet Picks (V1 + V2) | 9am, retried 10, 11:30, 1pm, 3pm until one succeeds | V3 scan, V1 + V2 research; log picks, push, post to Slack #bet-picks | **the Mac**, launchd `com.tyler.daily-picks` (`scripts/run-daily-picks.sh`) |
 | Closing-line capture | every 15 min, 8am-10pm | Snapshot closes for CLV (ADR 0010) | **the Mac**, launchd `com.tyler.capture-closes` (`scripts/capture-closes.sh`) |
-| Nightly Auto-Resolve | 11pm | Final scores, commit results | cloud, `trig_01SwKt54TorHpUVWSbsrnP2m` |
-| Heartbeat alarm | 5:23pm | Emails Tyler (a failed workflow) when no run has finished for 2 days, then weekly | GitHub Actions, `.github/workflows/heartbeat.yml` |
+| Nightly Auto-Resolve + heartbeat alarm | 11pm | Final scores, commit results. Phone push + #bet-picks message when no run has finished for 2 days, then weekly (`scripts/check_heartbeat.py --alarm`) | cloud, `trig_01SwKt54TorHpUVWSbsrnP2m` |
 
 - The first two need a home internet connection: BettingPros 403s datacenter IPs (ADR 0006). Old cloud picks trigger `trig_01SkNEk48CK981znKJPaHb47` stays disabled.
 - **`scripts/runner-host` names the one machine that runs them** (`Darwin` = Mac, `Linux` = PC). The other stands down. Change that word and push to move the jobs.
 - Test everything a run needs, changing nothing: `bash scripts/run-daily-picks.sh --check`
 - Install or repair the Mac jobs: `bash scripts/install-mac-jobs.sh`. Edit the plists in `scripts/launchd/`, not the installed copies.
-- A finished run pushes `scripts/.last-run-status.json`, even with 0 picks. An old date there means runs are failing, not that nothing was worth betting.
+- A finished run pushes `scripts/.last-run-status.json`, even with 0 picks. An old date there means runs are failing, not that nothing was worth betting. The alarm is not a GitHub workflow because GitHub's failure emails have not reached Tyler since June 2026.
 - Scripts must run on both macOS and Ubuntu: no `flock` or `timeout` (`tests/test_runner_reliability.py` checks).
 
 Manage routines: https://claude.ai/code/routines

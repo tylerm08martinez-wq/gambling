@@ -351,8 +351,8 @@ cat > "$PROJECT_DIR/scripts/.last-run-status.json" <<JSON
 {"date":"$TODAY","completed_at":"$(date '+%Y-%m-%dT%H:%M:%S%z')","host":"$(uname -s)","status":"ok","picks_logged":"$PICKS_TODAY","unpushed_commits":"$UNPUSHED"}
 JSON
 
-# The heartbeat goes to GitHub, where .github/workflows/heartbeat.yml checks it. That is
-# the only alarm that still works when this whole machine is off.
+# The heartbeat goes to GitHub, where the nightly cloud routine checks it. That is the
+# only alarm that still works when this whole machine is off.
 STATUS_FILE="scripts/.last-run-status.json"
 if tracker_lock_take "the heartbeat commit"; then
   git add -f -- "$STATUS_FILE"
