@@ -152,7 +152,22 @@ fi
 
 # Fail loud if the BettingPros props feed isn't reachable from THIS host — if it
 # 403s here too, this machine's IP is also blocked and there is nothing to run.
-if ! python3 "$PROJECT_DIR/.agents/skills/bet-tracker/bettingpros.py" props MLB >/dev/null 2>&1; then
+# Try for about 4 minutes first: at 09:00 on 2026-12-28 one failed request ended the run,
+# and the feed answered minutes later. A Mac that just woke may have no Wi-Fi yet.
+feed_ok() {
+  local try sport
+  for try in 1 2 3 4 5; do
+    # Any one sport answering proves the feed works; MLB can be empty in winter.
+    for sport in NBA MLB; do
+      python3 "$PROJECT_DIR/.agents/skills/bet-tracker/bettingpros.py" props "$sport" \
+        2>>"$LOG" >/dev/null && return 0
+    done
+    [ "$try" = 5 ] && return 1
+    echo "ℹ️  BettingPros did not answer (try $try of 5), waiting a minute." | tee -a "$LOG"
+    sleep "${FEED_RETRY_SEC:-60}"
+  done
+}
+if ! feed_ok; then
   echo "❌ BettingPros props unreachable from this host — aborting (is this a residential IP?)" | tee -a "$LOG"
   exit 1
 fi

@@ -107,6 +107,27 @@ class TestDailyRun(Sandbox):
         if UNAME == "Darwin":
             self.assertIn("FAILED", (self.tmp / "notified").read_text())
 
+    def feed_that_fails(self, times):
+        (self.a / ".agents/skills/bet-tracker/bettingpros.py").write_text(
+            "import pathlib, sys\n"
+            f"log = pathlib.Path({str(self.tmp / 'asked')!r})\n"
+            "n = len(log.read_text()) if log.exists() else 0\n"
+            "log.write_text('x' * (n + 1))\n"
+            f"if n < {times}: sys.exit('no route to host')\n")
+
+    def test_a_feed_that_answers_late_does_not_cost_the_day(self):
+        self.feed_that_fails(4)
+        r = self.daily(FEED_RETRY_SEC="0")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(self.claude_ran)
+
+    def test_a_dead_feed_still_fails_and_the_log_says_why(self):
+        self.feed_that_fails(999)
+        r = self.daily(FEED_RETRY_SEC="0")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertFalse(self.claude_ran)
+        self.assertIn("no route to host", (self.a / "scripts/.run-daily-picks.log").read_text())
+
     def test_another_machine_stands_down(self):
         (self.a / "scripts" / "runner-host").write_text("SomeOtherOS\n")
         for script in ("run-daily-picks.sh", "capture-closes.sh"):
