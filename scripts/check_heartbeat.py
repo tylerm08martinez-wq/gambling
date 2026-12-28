@@ -5,8 +5,8 @@ A finished run writes and pushes that file even on a 0-pick day, so an old date 
 the run did not finish, never "nothing worth betting".
 
   --max-age N   exit 1 when the last finished run is more than N days old
-  --alarm       for the GitHub workflow: exit 1 on day 2 of an outage, then weekly.
-                GitHub emails on each failure, and a daily email soon gets ignored.
+  --alarm       for the nightly cloud routine, which alerts Tyler on exit 1: day 2 of an
+                outage, then weekly. A nightly alert soon gets ignored.
 """
 import argparse
 import datetime as dt
