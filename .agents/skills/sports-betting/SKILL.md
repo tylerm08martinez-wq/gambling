@@ -104,7 +104,7 @@ The `/offers` snapshot already lists every book's current line. Recommend the be
 6. **Unpriced injury** (`matchup_edge`) — major injury, line hasn't adjusted
 7. **Moneyline** (`plus_money_start`) — only with a market-confirmed edge; avoid juice worse than −130
 
-**Scheduled-run gate (Market-Confirmed Primary Edge — ADR 0003):** on `--run-type scheduled`, every logged pick's Primary Edge must be market-confirmed (cross-book gap, prop_trend with current price, steam, or line value). An `ats_trend` or expert/model-consensus-only candidate with no current market confirmation is recorded as a **Rejected Candidate**, never logged as a pick.
+**Scheduled-run gate (Market-Confirmed Primary Edge — ADR 0003):** on `--run-type scheduled`, every logged pick's Primary Edge must be market-confirmed (cross-book gap, prop_trend with current price, or line value; steam is retired, ADR 0013). An `ats_trend` or expert/model-consensus-only candidate with no current market confirmation is recorded as a **Rejected Candidate**, never logged as a pick.
 
 ### 4. Score
 

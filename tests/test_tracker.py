@@ -1463,6 +1463,40 @@ class TestDeclaredBetTypeBeatsInference(unittest.TestCase):
         self.assertEqual(tracker.classify_bet(p), "ml")
 
 
+class TestRetiredEdgeTypes(unittest.TestCase):
+    """ADR 0013: no new steam pick, however it is run; old ones keep their label."""
+
+    def _log(self, run_type, edge="steam"):
+        picks, rejected = [], []
+        evidence = '[{"category":"odds","source":"BettingPros","status":"usable","freshness":"now"}]'
+        args = argparse.Namespace(
+            model="v2-sharp", sport="MLB", bet="Twins @ Cubs Under 8", line="-110", units=1,
+            score=9.0, edge="mega steam", primary_edge_type=edge, source_evidence_json=evidence,
+            run_type=run_type, override_validation="", bet_type="total", line_num=8.0, game_time="")
+        with patch.object(tracker, "load_picks", return_value=picks), \
+             patch.object(tracker, "save_picks"), \
+             patch.object(tracker, "record_rejected_candidate", side_effect=rejected.append), \
+             contextlib.redirect_stdout(io.StringIO()), \
+             contextlib.redirect_stderr(io.StringIO()):
+            try:
+                tracker.cmd_log(args)
+            except SystemExit:
+                pass
+        return picks, rejected
+
+    def test_steam_is_rejected_and_recorded(self):
+        for run_type in ("manual", "scheduled"):
+            picks, rejected = self._log(run_type)
+            self.assertEqual(picks, [])
+            self.assertIn("ADR 0013", rejected[0]["rejection_reason"])
+
+    def test_other_edges_still_log(self):
+        self.assertEqual(len(self._log("scheduled", "matchup_edge")[0]), 1)
+
+    def test_old_steam_picks_keep_a_known_label(self):
+        self.assertIn("steam", tracker.CANONICAL_PRIMARY_EDGE_TYPES)
+
+
 class TestModelAbbrev(unittest.TestCase):
     def test_v3_no_longer_collides_with_v2(self):
         # Was `"v1" if "v1" in model else "v2"`, so v3-value picks were stamped v2 and

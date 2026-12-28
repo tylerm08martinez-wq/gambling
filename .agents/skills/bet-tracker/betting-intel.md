@@ -1,5 +1,7 @@
 # Betting Intelligence Log
 
+> **Steam is retired as a pick signal (2026-12-27, ADR 0013).** Older notes below that call a steam pattern actionable are out of date: 50 steam picks won 40% and lost to the closing line.
+
 Cumulative observations from V1-Trends, V2-Sharp, and Bet Tracker sessions. All three skills read this at the start and append new insights at the end. Use this to calibrate scores, prioritize signals, and avoid repeating mistakes.
 
 ---

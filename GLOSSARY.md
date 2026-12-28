@@ -54,7 +54,7 @@ A 1–10 confidence rating assigned by the skill at the time a pick is logged, r
 The betting signal that must independently satisfy its Signal Requirement before a pick can be logged.
 
 ## Primary Edge Type
-The canonical, structured classification of a Primary Edge. The authoritative category used for dashboard filtering, grouping, and statistics. Distinct from the human-readable `primary_edge` text, which is freeform and meant for review context only. Canonical values: `cross_book_gap`, `clv_value`, `steam`, `hard_rlm`, `soft_rlm`, `ats_trend`, `quant_convergence`, `pitching_edge`, `prop_trend`, `matchup_edge`, `plus_money_start`, `underdog_fade`. Legacy picks without a Primary Edge Type fall back to parsing the freeform `primary_edge`.
+The canonical, structured classification of a Primary Edge. The authoritative category used for dashboard filtering, grouping, and statistics. Distinct from the human-readable `primary_edge` text, which is freeform and meant for review context only. Canonical values: `cross_book_gap`, `clv_value`, `steam` (retired, history only: ADR 0013), `hard_rlm`, `soft_rlm`, `ats_trend`, `quant_convergence`, `pitching_edge`, `prop_trend`, `matchup_edge`, `plus_money_start`, `underdog_fade`. Legacy picks without a Primary Edge Type fall back to parsing the freeform `primary_edge`.
 
 ## Source Evidence
 Structured proof attached to a pick candidate showing which source supported the Primary Edge and whether that source was current, parseable, and usable.
@@ -63,7 +63,7 @@ Structured proof attached to a pick candidate showing which source supported the
 Agreement between public-facing pick sites, projection models, or analysts. Supporting evidence only for Scheduled Runs, not a standalone Primary Edge.
 
 ## Market-Confirmed Primary Edge
-A Primary Edge supported by current market price evidence such as CLV, cross-book gaps, hard RLM, steam, or line value.
+A Primary Edge supported by current market price evidence such as CLV, cross-book gaps, hard RLM, or line value.
 
 ## Line-Value Edge
 The price currently available at a retail sportsbook beats the [[Exchange Benchmark]] fair price at the same line by a threshold margin (≥2% for game lines, ≥3% for player props), expressed as projected CLV. Its canonical [[Primary Edge Type]] is `clv_value`. A [[Market-Confirmed Primary Edge]] computed purely from cross-book odds, sourceable on a [[Scheduled Run]] from the BettingPros `/offers` feed. The documented engine of [[V3-Value]]. Defined against de-vigged Pinnacle until 2026-10-24, when Pinnacle was found absent from the feed (ADR 0011).
@@ -147,7 +147,7 @@ Handle/Ticket divergence of 20+ points without confirmed line movement. Weaker t
 The sportsbook that has not yet adjusted its line after the sharp-hit book moved. The target for entering a prop gap bet (typically DraftKings or FanDuel, which accept higher limits and adjust more slowly).
 
 ## Steam Move
-A rapid line shift of ≥1pt spread or ≥15c ML at 3+ books simultaneously with no public catalyst. 1-2 books = house positioning (noise). 4+ books = mega steam (highest-confidence signal). **Operationalized on a [[Scheduled Run]]** against the BettingPros `/offers` feed (ADR 0006): each selection carries an `opening_line` and every book's current line, so steam = **3+ books currently moved off their opening line in the same direction**. This is V2's Scheduled-Run sharp game-line signal, replacing the Manual-Run-only [[Hard RLM]].
+A rapid line shift of ≥1pt spread or ≥15c ML at 3+ books simultaneously with no public catalyst. 1-2 books = house positioning (noise). 4+ books = mega steam (highest-confidence signal). **Operationalized on a [[Scheduled Run]]** against the BettingPros `/offers` feed (ADR 0006): each selection carries an `opening_line` and every book's current line, so steam = **3+ books currently moved off their opening line in the same direction**. It was V2's Scheduled-Run sharp game-line signal until **retired on 2026-12-27 (ADR 0013)**; no new pick may use it.
 
 ## Relationships
 
@@ -158,7 +158,7 @@ A rapid line shift of ≥1pt spread or ≥15c ML at 3+ books simultaneously with
 - A **Rejected Candidate** is recorded separately from picks and must not affect betting statistics.
 - A **Signal Requirement** determines whether available source evidence is sufficient for a specific betting signal.
 - A **Hard RLM** signal requires usable **Public Ticket Data** and usable **Line Movement Data**.
-- **Public Ticket Data** is unobtainable on a **Scheduled Run** (not in the BettingPros API; splits sites 403 the datacenter IP), so **Hard RLM** and **Soft RLM** are Manual-Run-only Primary Edges; a **Scheduled Run** uses **Steam Move** (opening-vs-current across 3+ books) for its sharp game-line signal.
+- **Public Ticket Data** is unobtainable on a **Scheduled Run** (not in the BettingPros API; splits sites 403 the datacenter IP), so **Hard RLM** and **Soft RLM** are Manual-Run-only Primary Edges.
 - Usable **Line Movement Data** includes the opening line, current line, and a **Freshness Marker**.
 - Usable **Public Ticket Data** includes the ticket percentage, public side, and a **Freshness Marker**.
 - If a **Signal Requirement** is not met, that signal cannot qualify as the primary edge, but the pick may still qualify through a different signal whose requirement is met.

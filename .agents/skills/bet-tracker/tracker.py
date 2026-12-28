@@ -115,6 +115,8 @@ CANONICAL_PRIMARY_EDGE_TYPES = {
     "plus_money_start",
     "underdog_fade",
 }
+# Still canonical, so history keeps its label, but no new pick may use them (ADR 0013).
+RETIRED_PRIMARY_EDGE_TYPES = {"steam"}
 SCHEDULED_DAILY_PICK_CAP = 7  # 7 total across V1+V2+V3 (ADR 0007); per-model cap below
 SCHEDULED_DAILY_MODEL_CAP = 3
 
@@ -1702,6 +1704,9 @@ def cmd_log(args):
     if run_type not in {"manual", "scheduled"}:
         print("❌ --run-type must be manual or scheduled", file=sys.stderr)
         sys.exit(2)
+    if primary_edge_type in RETIRED_PRIMARY_EDGE_TYPES:
+        validation_notes.append(f"{primary_edge_type} picks are retired (ADR 0013). Line movement "
+                                "alone is not a pick; do not relabel it as another edge type")
     if run_type == "scheduled":
         validation_notes.extend(validate_scheduled_contract(primary_edge_type, source_evidence))
         validation_notes.extend(validate_scheduled_cap(picks, args.model, date))
