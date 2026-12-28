@@ -1688,6 +1688,25 @@ def cmd_migrate_actual_bets(_args):
     print(f"Removed stale file: {LEGACY_ACTUAL_BETS_FILE}")
 
 
+def check_exchange_price(bet, line, line_num, date):
+    """exchange_gate.check against the live feed (ADR 0015). A crash is a no."""
+    try:
+        import bettingpros
+        import exchange_gate
+        return exchange_gate.check(bet, line, line_num, date,
+                                   tracker=sys.modules[__name__], bp=bettingpros)
+    except Exception as e:                           # noqa: BLE001 - never log unchecked
+        return {"ok": False, "reason": f"exchange check failed: {type(e).__name__}: {e}"}
+
+
+def cmd_exchange_check(args):
+    """Try the exchange check on a bet without logging anything."""
+    date = args.date or datetime.now().strftime("%Y-%m-%d")
+    found = check_exchange_price(args.bet, args.line, args.line_num, date)
+    print(("✅ " if found["ok"] else "❌ ") + found["reason"])
+    sys.exit(0 if found["ok"] else 1)
+
+
 def cmd_log(args):
     picks = load_picks()
     date = datetime.now().strftime("%Y-%m-%d")
@@ -1775,6 +1794,14 @@ def cmd_log(args):
             sys.exit(1)
     pick_id = f"{date.replace('-','')}-{sport_abbrev}-{model_abbrev}-{team_abbrev}-{btype}"
 
+    # ADR 0015. Last, so a pick already refused costs no requests.
+    exchange = None
+    if (run_type == "scheduled" and normalize_key(args.sport) == "nba" and btype == "prop"
+            and not validation_notes):
+        exchange = check_exchange_price(args.bet, args.line, args.line_num, date)
+        if not exchange["ok"]:
+            validation_notes.append(exchange["reason"])
+
     if validation_notes and not override_reason:
         rejected = {
             "id": pick_id,
@@ -1830,6 +1857,7 @@ def cmd_log(args):
         "source_evidence": source_evidence,
         "validation_status": validation_status,
         "validation_notes": validation_notes,
+        "exchange_check": exchange,
         "game_time": args.game_time or None,
         "result": None,
         "units_won_lost": None,
@@ -2401,6 +2429,13 @@ def main():
     log_p.add_argument("--game-time", default="",
                        help="Game start time in Arizona time, e.g. '5:10 PM' or '1:05 PM'")
 
+    ex_p = sub.add_parser("exchange-check",
+                          help="Does an NBA prop beat the exchanges' fair price? Logs nothing (ADR 0015)")
+    ex_p.add_argument("--bet", required=True)
+    ex_p.add_argument("--line", required=True, help="the price, e.g. '-110 @ DraftKings'")
+    ex_p.add_argument("--line-num", type=float, required=True)
+    ex_p.add_argument("--date", default="", help="YYYY-MM-DD (default today)")
+
     bf_p = sub.add_parser("backfill-clv",
                           help="Fill missing closes on settled picks and V3 observations (residential IP)")
     bf_p.add_argument("--apply", action="store_true", help="write picks.json back (default: dry-run)")
@@ -2448,6 +2483,8 @@ def main():
         cmd_log(args)
     elif args.command == "resolve":
         cmd_resolve(args)
+    elif args.command == "exchange-check":
+        cmd_exchange_check(args)
     elif args.command == "backfill-clv":
         cmd_backfill_clv(args)
     else:

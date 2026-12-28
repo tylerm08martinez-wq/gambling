@@ -8,6 +8,7 @@ Analyze sports bets; identify +EV opportunities using data, line movement, and s
 - Track all bets (win/loss, odds, stake, result) **and CLV** — CLV is the process signal, ROI the outcome signal; both should trend positive.
 - Primary edge: **player props + cross-book line gaps** — books set props with less precision and adjust slower than game lines.
 - Secondary edge: **RLM (70%+ threshold)**, manual runs only. **Steam is retired as a pick signal** (ADR 0013); `tracker.py log` rejects it.
+- **Every scheduled NBA prop must beat the exchange fair price** (ADR 0015). `tracker.py log` checks it live and rejects the rest.
 - No emotional bets (favorite teams, recency bias, chasing losses).
 - **Long-run calibration targets:** 55%+ win rate on spread/total bets; 5–7% ROI over 500+ bets.
 

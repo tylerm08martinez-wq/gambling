@@ -106,6 +106,8 @@ The `/offers` snapshot already lists every book's current line. Recommend the be
 
 **Scheduled-run gate (Market-Confirmed Primary Edge — ADR 0003):** on `--run-type scheduled`, every logged pick's Primary Edge must be market-confirmed (cross-book gap, prop_trend with current price, or line value; steam is retired, ADR 0013). An `ats_trend` or expert/model-consensus-only candidate with no current market confirmation is recorded as a **Rejected Candidate**, never logged as a pick.
 
+**Exchange check, mandatory for every NBA prop (ADR 0015):** before scoring one, run `python3 .agents/skills/bet-tracker/tracker.py exchange-check --bet "<exactly the bet text you would log>" --line "<odds @ book>" --line-num <number>`. ❌ means skip the bet, whatever the reason given, including no usable exchange price. `log --run-type scheduled` runs the same check and rejects a failure. Never reword a bet, change its type or number, or log it as manual to get past it.
+
 ### 4. Score
 
 **Confidence base: 4.** Add bonuses:
