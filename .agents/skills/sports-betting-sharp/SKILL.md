@@ -98,15 +98,21 @@ python3 "$BP" offers <event_id> <market_id>   # per selection: opening_line + ev
 
 **RLM:** not available on a Scheduled Run (no Public Ticket Data). Do not log an RLM pick on a scheduled run.
 
-### 3. CLV Check — mandatory for every qualifying pick
+### 3. Exchange Price Check — mandatory for every NBA prop (ADR 0015)
 
-Pinnacle is available in the offers feed (`book_id` 2). For a qualifying signal:
-1. Read Pinnacle's current line/odds for the same bet from `/offers`.
-2. De-vig Pinnacle (strip vig from both sides → fair implied probability).
-3. Convert your entry odds to implied probability.
-4. Entry implied prob **lower** than Pinnacle fair = positive CLV ✓; higher = negative CLV, reconsider.
+Exchange prices are the best guide to an NBA prop's true odds. Before scoring one, run:
 
-**CLV rules:** entry beats Pinnacle fair by ≥2% → full sizing · 1–2% → size down 0.5u · does not beat → cap 1u · Pinnacle absent for that market → note "CLV unverified", do not block.
+```bash
+python3 ".agents/skills/bet-tracker/tracker.py" exchange-check \
+  --bet "<exactly the bet text you would log>" --line "<odds @ best book>" --line-num <number>
+```
+
+- ✅ the price beats the exchanges. Carry on, and quote the numbers it prints.
+- ❌ skip the bet, whatever the reason given. No usable exchange price also means skip.
+
+`log --run-type scheduled` runs the same check and rejects a failure. Never reword a bet, change its type or number, or log it as manual to get past it.
+
+Other sports have no such check (Pinnacle is not in the feed, ADR 0011): note "CLV unverified".
 
 ### 4. Line Shopping — best-effort, not a gate
 
@@ -137,7 +143,7 @@ Pinnacle is available in the offers feed (`book_id` 2). For a qualifying signal:
 
 **Line Value:** Best line −100 to −110: **9** · −110 to −120: **7** · −120 to −140: **5** · worse than −140: **2** · +100 or better: **10** · +101 to +150: **9** · +151 to +250: **8**.
 
-**CLV adjustment (after score):** beats Pinnacle fair ≥2% → no change · 1–2% → −0.5u · does not beat → cap 1u · unverified → note in output.
+**CLV:** NBA props must pass the exchange check. For anything else, note "CLV unverified" in the output.
 
 **Score ranges — use the midpoint** ("9–10" → 9.5).
 
@@ -158,7 +164,7 @@ V2 cap: [X/3 used] · Daily cap: [X/5 used across V1+V2]
 If picks: ranked table **# | Bet | Type | Line@Book | Sport | Signal | Score**, then per pick:
 - **Signal**: [details — gap size / injury / timing]
 - **Lines**: [book: line · …] → Best: [book]
-- **CLV target**: Entry [X%] vs Pinnacle fair [X%] = [+/−]
+- **CLV target**: NBA props: the exchange check's numbers; otherwise "unverified"
 - **Invalidation watch**: [what kills this pick]
 - **Units**: 1u or 2u
 
@@ -220,7 +226,7 @@ _[X] investigated · [Y] picks · [Z/3] V2 cap · [W/5] daily cap_
 📦 [X]u · Score [X.X] (🟢 7+, 🟡 6-6.9)
 • [Signal — gap size / injury]
 • Lines: [book: line · …]
-• CLV: Entry [X%] vs Pinnacle [X%] = [+/−]
+• CLV: [NBA props: needs X%, exchanges say X% (+X%); otherwise "unverified"]
 ⚠️ _[invalidation]_
 
 (repeat per pick, ranked by score)
