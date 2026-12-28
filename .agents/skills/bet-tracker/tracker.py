@@ -2091,7 +2091,10 @@ def cmd_backfill_clv(args):
     if args.days:
         since = (datetime.now(close_capture.AZ).date() - timedelta(days=args.days)).isoformat()
     picks = load_picks()
-    pool = [p for p in picks if (not args.date or p.get("date") == args.date)
+    # Settled only: an open pick's snapshot may still be replaced by a later, better one,
+    # and a measured value is never revisited.
+    pool = [p for p in picks if p.get("result") in ("win", "loss", "push")
+            and (not args.date or p.get("date") == args.date)
             and (since is None or (p.get("date") or "") >= since)]
 
     snaps = close_capture.load_snapshots()
@@ -2129,9 +2132,17 @@ def cmd_backfill_clv(args):
     if updates:
         close_capture.save_observation_closes(obs_path, updates)
     if n:
+        # Reading the feed can take minutes, and capture-closes or a session may have
+        # written meanwhile. Put only our CLV fields onto what is on disk now.
+        done = {i: p for i, p in todo.items() if p.get("clv_devig") is not None}
+        latest = load_picks()
+        for p in latest:
+            if p["id"] in done:
+                p.update({k: done[p["id"]].get(k) for k in
+                          ("closing_line", "clv", "clv_devig", "clv_pct_pts")})
         # Keep where each close came from next to the captured ones.
-        close_capture.save_snapshots({**frozen, **snaps})
-        save_picks(picks)
+        close_capture.save_snapshots({**frozen, **close_capture.load_snapshots()})
+        save_picks(latest)
         print(f"\n✅ Backfilled {n} pick(s) — picks.json written.")
 
 
@@ -2388,7 +2399,7 @@ def main():
     bf_p = sub.add_parser("backfill-clv",
                           help="Fill missing closes on settled picks and V3 observations (residential IP)")
     bf_p.add_argument("--apply", action="store_true", help="write picks.json back (default: dry-run)")
-    bf_p.add_argument("--force", action="store_true", help="overwrite an existing closing_line/clv")
+    bf_p.add_argument("--force", action="store_true", help="also re-apply closes captured before the game to picks already measured")
     bf_p.add_argument("--date", default="", help="only backfill picks on this date (YYYY-MM-DD); "
                       "picks only, not V3 observations")
     bf_p.add_argument("--days", type=int, default=0,

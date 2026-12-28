@@ -141,6 +141,21 @@ class TestRightBet(Base):
         got, missed, _ = self.closes([pick(game_time=None)], Feed(events, offers))
         self.assertEqual((got, missed["p1"]), ({}, "matches more than one game"))
 
+    def test_doubleheader_never_borrows_the_other_games_price(self):
+        """Only game 1 is priced at the bet's number; the bet is on game 2."""
+        late = START + timedelta(hours=4)
+        offers = {(1, 156): [prop("Santi Aldama")],
+                  (2, 156): [prop("Santi Aldama", line=10.5, stamp=at(1, late))]}
+        got, missed, _ = self.closes([pick(game_time="9:30 PM")],
+                                     Feed([GAME, (2, late, (DAL, BKN))], offers))
+        self.assertEqual(got, {})
+        self.assertIn("p1", missed)
+
+    def test_a_quote_abandoned_days_earlier_is_not_a_close(self):
+        got, _, _ = self.closes([pick()], Feed([GAME], {
+            (1, 156): [prop("Santi Aldama", stamp=at(-4 * 24 * 60))]}))
+        self.assertEqual(got, {})
+
     def test_moneyline_takes_the_bet_teams_side(self):
         def ml(a, b, pa, pb):
             return {"participants": [], "selections": [
@@ -155,15 +170,26 @@ class TestRightBet(Base):
 
 
 class TestRefusals(Base):
-    def test_a_refused_request_stops_the_run_and_is_not_a_miss(self):
-        picks = [pick(), pick(id="p0", date="2026-12-10")]
+    OTHER = (2, START, (BOS, ORL))
+
+    def two_picks(self):
+        return [pick(), pick(id="p2", date="2026-12-14", bet="Santi Aldama Under 9.5 Points (BOS @ ORL)")]
+
+    def test_two_refusals_in_a_row_stop_the_run(self):
         for refuse in ("/offers", "/events"):
             with self.subTest(refuse=refuse):
-                feed = Feed([GAME], {}, refuse=[refuse])
-                got, missed, stop = self.closes(picks, feed)
-                self.assertEqual((got, missed), ({}, {}))
+                feed = Feed([GAME, self.OTHER], {}, refuse=[refuse])
+                got, missed, stop = self.closes(self.two_picks() + [pick(id="p3", date="2026-12-01")], feed)
+                self.assertEqual(got, {})
                 self.assertIn("refused", stop)
-                self.assertEqual(sum(refuse in u for u in feed.asked), 1, "must not keep asking")
+                self.assertNotIn("p3", missed)
+                self.assertEqual(sum(refuse in u for u in feed.asked), 2, "must not keep asking")
+
+    def test_one_broken_game_does_not_block_the_rest(self):
+        feed = Feed([GAME, self.OTHER], {(2, 156): [prop("Santi Aldama")]}, refuse=["event_id=1&"])
+        got, missed, stop = self.closes(self.two_picks(), feed)
+        self.assertEqual((list(got), stop), (["p2"], None))
+        self.assertIn("no answer", missed["p1"])
 
     def test_requests_are_spaced_out(self):
         naps = []
@@ -231,6 +257,11 @@ class TestCommand(Base):
         self.assertGreater(saved["p"][0]["clv_devig"], 0)
         self.assertEqual(saved["p"][1], done)
         self.assertIn("p1", saved["snaps"])
+
+    def test_an_open_pick_is_not_measured_yet(self):
+        saved = self.run_cmd([pick(id="open", result="open"), pick()], {"p1": self.INFO},
+                             snaps={"open": self.INFO})
+        self.assertIsNone(saved["p"][0]["clv_devig"])
 
     def test_a_hand_typed_close_without_clv_is_replaced(self):
         saved = self.run_cmd([pick(closing_line="Mets ML +110")], {"p1": self.INFO})

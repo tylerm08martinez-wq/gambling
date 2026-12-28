@@ -195,10 +195,12 @@ fi
 # Fill in closing lines for the last few days: picks settled overnight, plus anything a
 # sleeping machine or a refused request missed. Needs this residential IP (ADR 0006), so
 # it can't live in the nightly cloud resolver. Only fills gaps, so re-running is safe.
-# grep reads to the end (no -q): quitting at the first match would kill tee mid-write.
 echo "ℹ️  Filling missing closing lines (last 5 days)..." | tee -a "$LOG"
-if python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
-     backfill-clv --days 5 --apply 2>&1 | tee -a "$LOG" | grep "Backfilled" >/dev/null; then
+BACKFILL_OUT="$(python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
+     backfill-clv --days 5 --apply 2>&1)" \
+  || notify_failure "⚠️ Daily Bet Picks: filling in closing lines crashed. The picks run continues. See scripts/.run-daily-picks.log."
+printf '%s\n' "$BACKFILL_OUT" | tee -a "$LOG"
+if [[ "$BACKFILL_OUT" == *Backfilled* ]]; then
   # closing_lines.json rides along: capture-closes writes it locally every ~15 min but
   # deliberately doesn't commit (that cadence would be commit spam), so this is where
   # the captured closes get durably recorded alongside the CLV they produced.

@@ -31,17 +31,39 @@ PAUSE_SEC = 0.25
 
 
 class FeedRefused(Exception):
-    """A request came back empty-handed. Never read as "no price": the run stops, and
-    whatever wasn't reached stays unmeasured and is tried again next time."""
+    """A request came back empty-handed. Never read as "no price": the pick or
+    observation stays unmeasured and is tried again next time."""
+
+
+class FeedStopped(Exception):
+    """Two different requests in a row came back empty-handed: we are being refused."""
 
 
 def polite(get_json, pause=None, sleep=time.sleep):
+    """Space requests out, and give up after two refusals in a row.
+
+    One refusal alone may be a single broken game, which must not block every other
+    pick, so that game is skipped (and not asked for again) and the run goes on. A
+    working /events page says nothing about /offers, so only /offers clears the count.
+    """
+    refused, streak = set(), [0]
+
     def get(url):
+        game = re.search(r"/offers.*?event_id=(\d+)", url)
+        key = game.group(1) if game else url
+        if key in refused:
+            raise FeedRefused(key)
         sleep(PAUSE_SEC if pause is None else pause)
         data = get_json(url)
-        if not data:
-            raise FeedRefused(url.split("?")[0])
-        return data
+        if data:
+            if game:
+                streak[0] = 0
+            return data
+        refused.add(key)
+        streak[0] += 1
+        if streak[0] >= 2:
+            raise FeedStopped("BettingPros refused two requests in a row")
+        raise FeedRefused(key)
     return get
 
 
@@ -83,15 +105,11 @@ def has_settled(start, now):
 
 # ── Picks ─────────────────────────────────────────────────────────────────────
 
-def _pick_event(hits, pick):
-    """The one (event, close) a pick matched. Two hits (a doubleheader) are settled by
-    the pick's own start time, or not at all."""
-    if len(hits) > 1:
-        logged = cc.parse_start(_clean_time(pick))
-        if logged is None:
-            return None
-        hits = [h for h in hits if abs(h[0]["start"] - logged) <= timedelta(minutes=45)]
-    return hits[0] if len(hits) == 1 else None
+def _at_logged_time(events, pick):
+    """The events starting within 45 minutes of the pick's own start time."""
+    logged = cc.parse_start(_clean_time(pick))
+    return [] if logged is None else [
+        e for e in events if abs(e["start"] - logged) <= timedelta(minutes=45)]
 
 
 def _clean_time(pick):
@@ -110,6 +128,12 @@ def close_for_pick(pick, *, events, offers, tracker, bp, now):
     events = [e for e in events if has_settled(e.get("start"), now)]
     # Only look at the games the bet names; a bet that names none is looked for in all.
     named = [e for e in events if cc.match_teams(pick.get("bet") or "", e.get("participants"))]
+    # A doubleheader is settled by the logged time BEFORE looking at prices. If only the
+    # other game is priced at the bet's number, that price is not this bet's close.
+    if len(named) > 1:
+        named = _at_logged_time(named, pick)
+        if len(named) != 1:
+            return None, "matches more than one game"
     pool = named or events
     hits = []
 
@@ -129,7 +153,8 @@ def close_for_pick(pick, *, events, offers, tracker, bp, now):
             if len(rows) != 1:
                 continue
             close, updated = _prop_close(rows[0], float(spec["threshold"]))
-            if close:
+            # A quote abandoned days earlier is not a close. Game lines check this too.
+            if close and cc.consensus_is_fresh(updated, ev["start"]):
                 hits.append((ev, {"close": close, "side": spec["side"], "market": "prop",
                                   "quote_updated": updated}))
     elif kind in cc.GAME_LINE_KIND:
@@ -149,10 +174,9 @@ def close_for_pick(pick, *, events, offers, tracker, bp, now):
 
     if not hits:
         return None, "no pre-game two-way price at the bet's number"
-    hit = _pick_event(hits, pick)
-    if hit is None:
+    if len(hits) > 1:
         return None, "matches more than one game"
-    ev, info = hit
+    ev, info = hits[0]
     return dict(info, event_id=ev["id"], captured_at=now.isoformat(), minutes_before_start=0.0,
                 vintage="close", source="bettingpros_consensus", method="frozen"), None
 
@@ -203,8 +227,10 @@ def closes_for_picks(picks, *, tracker, bp, now=None, get_json=None, since=None)
                 days[(sport, date)] = _events(bp, sport, date, get)
             info, why = close_for_pick(pick, events=days[(sport, date)], offers=offers,
                                        tracker=tracker, bp=bp, now=now)
-        except FeedRefused as e:
-            return closes, missed, f"BettingPros refused {e}"
+        except FeedStopped as e:
+            return closes, missed, str(e)
+        except FeedRefused:
+            info, why = None, "the feed gave no answer for this game; retried next run"
         except Exception as e:                       # noqa: BLE001 - one bad row, one skip
             info, why = None, f"error: {type(e).__name__}: {e}"
         if info:
@@ -250,8 +276,10 @@ def closes_for_observations(store, *, bp, now=None, get_json=None, since=None):
             return markets[key]
         try:
             fetch(obs.get("sport"), obs.get("event_id"), obs.get("market_id"))
-        except FeedRefused as e:
-            return updates, f"BettingPros refused {e}"
+        except FeedStopped as e:
+            return updates, str(e)
+        except FeedRefused:
+            continue
         have = obs.get("close") or {}
         # Judged one minute before the start, through the same code as a live capture.
         found, _ = cc.capture_observations({"observations": [dict(obs, close=None)]},
