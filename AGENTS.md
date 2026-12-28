@@ -143,6 +143,7 @@ Tabs:
 - Test everything a run needs, changing nothing: `bash scripts/run-daily-picks.sh --check`
 - Install or repair the Mac jobs: `bash scripts/install-mac-jobs.sh`. Edit the plists in `scripts/launchd/`, not the installed copies.
 - A finished run pushes `scripts/.last-run-status.json`, even with 0 picks. An old date there means runs are failing, not that nothing was worth betting. The alarm is not a GitHub workflow because GitHub's failure emails have not reached Tyler since June 2026.
+- Closing lines missing: `python3 .agents/skills/bet-tracker/tracker.py backfill-clv --days 14` reads them back from the feed (add `--apply` to write; ADR 0012). Never query BettingPros in parallel: it blocks the IP, and the picks run needs it.
 - Scripts must run on both macOS and Ubuntu: no `flock` or `timeout` (`tests/test_runner_reliability.py` checks).
 
 Manage routines: https://claude.ai/code/routines

@@ -3034,7 +3034,60 @@
    "quote_updated": "2026-10-25 16:00:15",
    "quote_age_min": -0.2,
    "benchmark_max_age_min": 4.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 130,
+     "odds_other": -175,
+     "fair_p": 0.4059040590405904,
+     "quote_updated": "2026-10-25 17:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.40100806771171804,
+     "fair_other": 0.5989919322882821,
+     "operators": [
+      38,
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 148,
+       "odds_other": -154,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 147,
+       "odds_other": -153,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 144,
+       "odds_other": -150,
+       "updated": "2026-10-25 17:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.01856,
+   "realized_clv_retail_frac": 0.030996
   },
   {
    "id": "v3obs-dbe039c26d5e19ed",
@@ -3067,7 +3120,60 @@
    "quote_updated": "2026-10-25 15:51:06",
    "quote_age_min": 9.0,
    "benchmark_max_age_min": 4.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -103,
+     "odds_other": -126,
+     "fair_p": 0.4764614376944491,
+     "quote_updated": "2026-10-25 17:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.49514563106796117,
+     "fair_other": 0.5048543689320388,
+     "operators": [
+      38,
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -102,
+       "odds_other": -109,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 100,
+       "odds_other": -102,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-10-25 17:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.039806,
+   "realized_clv_retail_frac": 0.000569
   },
   {
    "id": "v3obs-ac37c3714374d325",
@@ -3100,7 +3206,60 @@
    "quote_updated": "2026-10-25 15:58:45",
    "quote_age_min": 1.3,
    "benchmark_max_age_min": 3.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -131,
+     "odds_other": 101,
+     "fair_p": 0.5326819202524732,
+     "quote_updated": "2026-10-25 17:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.5589293151099837,
+     "fair_other": 0.4410706848900163,
+     "operators": [
+      38,
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -132,
+       "odds_other": 120,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -133,
+       "odds_other": 122,
+       "updated": "2026-10-25 17:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -133,
+       "odds_other": 127,
+       "updated": "2026-10-25 17:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.086221,
+   "realized_clv_retail_frac": 0.035212
   },
   {
    "id": "v3obs-56eaf1be5d3e068c",
@@ -3386,7 +3545,26 @@
    "quote_updated": "2026-10-26 15:50:58",
    "quote_age_min": 9.1,
    "benchmark_max_age_min": 10.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 8.5,
+     "odds_side": -110,
+     "odds_other": -120,
+     "fair_p": 0.48987854251012153,
+     "quote_updated": "2026-10-26 18:36:33",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.020243
   },
   {
    "id": "v3obs-e28e25e15b695368",
@@ -4295,7 +4473,42 @@
    "quote_updated": "2026-10-30 15:57:27",
    "quote_age_min": 2.9,
    "benchmark_max_age_min": 10.9,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.41644273145537836,
+     "fair_other": 0.5835572685446216,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 133,
+       "odds_other": -150,
+       "updated": "2026-10-31 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 138,
+       "odds_other": -144,
+       "updated": "2026-10-31 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.12547,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-6e2d68e7d40745bf",
@@ -4676,7 +4889,26 @@
    "quote_updated": "2026-11-02 15:57:00",
    "quote_age_min": 3.4,
    "benchmark_max_age_min": 14.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 16.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-11-02 18:18:49",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.040001
   },
   {
    "id": "v3obs-d075b1a17561c750",
@@ -4709,7 +4941,26 @@
    "quote_updated": "2026-11-02 15:57:43",
    "quote_age_min": 2.7,
    "benchmark_max_age_min": 14.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 16.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-11-02 18:18:49",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.055826
   },
   {
    "id": "v3obs-7f4fb5b2d9eb267a",
@@ -4742,7 +4993,26 @@
    "quote_updated": "2026-11-02 15:10:13",
    "quote_age_min": 50.2,
    "benchmark_max_age_min": 14.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 16.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-11-02 18:18:49",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.055826
   },
   {
    "id": "v3obs-e2cf645571f17a54",
@@ -5339,12 +5609,39 @@
      "quote_updated": "2026-11-03 01:11:22",
      "source": "bettingpros_consensus"
     },
-    "exchange": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 8.5,
+     "fair_p": 0.46321393221761964,
+     "fair_other": 0.5367860677823804,
+     "operators": [
+      38,
+      60
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 112,
+       "odds_other": -123,
+       "updated": "2026-11-03 01:30:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-11-03 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
     "side": "Over",
     "captured_at": "2026-11-03T01:15:23.775887+00:00",
     "minutes_before_start": 14.6
    },
-   "realized_clv_exchange_frac": null,
+   "realized_clv_exchange_frac": -0.050411,
    "realized_clv_retail_frac": -0.059305
   },
   {
@@ -5682,7 +5979,26 @@
    "quote_updated": "2026-11-02 15:50:55",
    "quote_age_min": 9.5,
    "benchmark_max_age_min": 13.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 113,
+     "odds_other": -151,
+     "fair_p": 0.43832841450849586,
+     "quote_updated": "2026-11-02 18:18:49",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.000611
   },
   {
    "id": "v3obs-19a27ac8216c2ffa",
@@ -7606,7 +7922,26 @@
    "quote_updated": "2026-11-11 15:46:18",
    "quote_age_min": 13.8,
    "benchmark_max_age_min": 10.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 13.5,
+     "odds_side": -105,
+     "odds_other": -125,
+     "fair_p": 0.4796954314720812,
+     "quote_updated": "2026-11-12 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.040609
   },
   {
    "id": "v3obs-6768db9fec75a872",
@@ -12911,7 +13246,26 @@
    "quote_updated": "2026-12-02 15:57:50",
    "quote_age_min": 2.3,
    "benchmark_max_age_min": 15.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -178,
+     "odds_other": 132,
+     "fair_p": 0.5976612249623713,
+     "quote_updated": "2026-12-03 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.004233
   },
   {
    "id": "v3obs-f9d3afa91db0efeb",
@@ -12944,7 +13298,26 @@
    "quote_updated": "2026-12-02 15:57:39",
    "quote_age_min": 2.5,
    "benchmark_max_age_min": 8.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -139,
+     "odds_other": 105,
+     "fair_p": 0.5438496039698445,
+     "quote_updated": "2026-12-03 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.078477
   },
   {
    "id": "v3obs-2b63a26ead372642",
@@ -12977,7 +13350,26 @@
    "quote_updated": "2026-12-02 15:42:16",
    "quote_age_min": 17.8,
    "benchmark_max_age_min": 8.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -135,
+     "odds_other": 100,
+     "fair_p": 0.5346534653465347,
+     "quote_updated": "2026-12-03 02:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.037624
   },
   {
    "id": "v3obs-5a06f484f1261674",
@@ -13010,7 +13402,53 @@
    "quote_updated": "2026-12-02 15:57:32",
    "quote_age_min": 2.6,
    "benchmark_max_age_min": 2.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -110,
+     "odds_other": -120,
+     "fair_p": 0.48987854251012153,
+     "quote_updated": "2026-12-03 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5147251935723491,
+     "fair_other": 0.4852748064276508,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-03 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -113,
+       "odds_other": 108,
+       "updated": "2026-12-03 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.070628,
+   "realized_clv_retail_frac": 0.018947
   },
   {
    "id": "v3obs-6f0127a75e49474d",
@@ -13043,7 +13481,53 @@
    "quote_updated": "2026-12-03 15:52:15",
    "quote_age_min": 7.9,
    "benchmark_max_age_min": 6.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 231.5,
+     "odds_side": -114,
+     "odds_other": -106,
+     "fair_p": 0.5092825998442164,
+     "quote_updated": "2026-12-04 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 231.5,
+     "fair_p": 0.5139889138047127,
+     "fair_other": 0.48601108619528754,
+     "operators": [
+      38,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -107,
+       "odds_other": 104,
+       "updated": "2026-12-04 00:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-04 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.003502,
+   "realized_clv_retail_frac": -0.005686
   },
   {
    "id": "v3obs-b2f58ab36453a1c0",
@@ -13076,7 +13560,26 @@
    "quote_updated": "2026-12-03 15:59:19",
    "quote_age_min": 0.8,
    "benchmark_max_age_min": 11.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -129,
+     "odds_other": -101,
+     "fair_p": 0.528537649313058,
+     "quote_updated": "2026-12-04 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.031907
   },
   {
    "id": "v3obs-0972a9c2c1e43674",
@@ -13109,7 +13612,67 @@
    "quote_updated": "2026-12-03 15:59:06",
    "quote_age_min": 1.0,
    "benchmark_max_age_min": 7.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -103,
+     "odds_other": -128,
+     "fair_p": 0.4747311393223902,
+     "quote_updated": "2026-12-04 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.4940870375083253,
+     "fair_other": 0.5059129624916747,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -102,
+       "odds_other": -110,
+       "updated": "2026-12-04 03:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -102,
+       "odds_other": -108,
+       "updated": "2026-12-04 03:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-04 03:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-04 03:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.052405,
+   "realized_clv_retail_frac": 0.011177
   },
   {
    "id": "v3obs-ce53b62d25e5f0e1",
@@ -13143,7 +13706,60 @@
    "quote_updated": "2026-12-04 15:40:50",
    "quote_age_min": 19.3,
    "benchmark_max_age_min": 12.4,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -120,
+     "odds_other": -110,
+     "fair_p": 0.5101214574898786,
+     "quote_updated": "2026-12-05 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.5048543689320388,
+     "fair_other": 0.49514563106796117,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -108,
+       "odds_other": 102,
+       "updated": "2026-12-05 00:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-05 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-05 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.11068,
+   "realized_clv_retail_frac": 0.122267
   },
   {
    "id": "v3obs-4e243f92ac06dec5",
@@ -13176,7 +13792,53 @@
    "quote_updated": "2026-12-04 15:57:35",
    "quote_age_min": 2.5,
    "benchmark_max_age_min": 2.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -135,
+     "odds_other": 100,
+     "fair_p": 0.5346534653465347,
+     "quote_updated": "2026-12-05 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.5489396357317384,
+     "fair_other": 0.4510603642682617,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -127,
+       "odds_other": 122,
+       "updated": "2026-12-05 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -122,
+       "odds_other": 117,
+       "updated": "2026-12-05 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.081891,
+   "realized_clv_retail_frac": 0.053734
   },
   {
    "id": "v3obs-4233b7b66615a6eb",
@@ -13210,7 +13872,53 @@
    "quote_updated": "2026-12-05 15:54:43",
    "quote_age_min": 5.4,
    "benchmark_max_age_min": 10.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 108,
+     "odds_other": -144,
+     "fair_p": 0.44892552251987045,
+     "quote_updated": "2026-12-06 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.4704297316113726,
+     "fair_other": 0.5295702683886274,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 108,
+       "odds_other": -113,
+       "updated": "2026-12-06 00:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-12-06 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.119623,
+   "realized_clv_retail_frac": 0.068443
   },
   {
    "id": "v3obs-51d567deb69a0e1b",
@@ -13243,7 +13951,26 @@
    "quote_updated": "2026-12-06 15:49:42",
    "quote_age_min": 10.4,
    "benchmark_max_age_min": 13.5,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -123,
+     "odds_other": -107,
+     "fair_p": 0.5162199424192044,
+     "quote_updated": "2026-12-06 20:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.027329
   },
   {
    "id": "v3obs-cac457cdc31f5941",
@@ -13276,7 +14003,53 @@
    "quote_updated": "2026-12-06 15:49:21",
    "quote_age_min": 10.7,
    "benchmark_max_age_min": 13.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -143,
+     "odds_other": 107,
+     "fair_p": 0.5491734847219903,
+     "quote_updated": "2026-12-06 23:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "fair_p": 0.5546132051346397,
+     "fair_other": 0.4453867948653603,
+     "operators": [
+      38,
+      60
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -134,
+       "odds_other": 120,
+       "updated": "2026-12-06 23:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -127,
+       "odds_other": 120,
+       "updated": "2026-12-06 23:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.001882,
+   "realized_clv_retail_frac": -0.007945
   },
   {
    "id": "v3obs-3af9992f7127bd14",
@@ -13311,7 +14084,67 @@
    "quote_updated": "2026-12-06 15:54:44",
    "quote_age_min": 5.4,
    "benchmark_max_age_min": 8.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": 985,
+     "odds_other": -1895,
+     "fair_p": 0.05916402092031112,
+     "quote_updated": "2026-12-06 21:05:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.08203282925822653,
+     "fair_other": 0.9179671707417736,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 1100,
+       "odds_other": -1200,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 1076,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 1011,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 1011,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Dolphins",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.066427,
+   "realized_clv_retail_frac": -0.230868
   },
   {
    "id": "v3obs-07ff05f5d5c7014a",
@@ -13346,7 +14179,67 @@
    "quote_updated": "2026-12-06 15:56:54",
    "quote_age_min": 3.2,
    "benchmark_max_age_min": 8.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": 985,
+     "odds_other": -1895,
+     "fair_p": 0.05916402092031112,
+     "quote_updated": "2026-12-06 21:05:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.08203282925822653,
+     "fair_other": 0.9179671707417736,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 1100,
+       "odds_other": -1200,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 1076,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 1011,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 1011,
+       "odds_other": -1150,
+       "updated": "2026-12-06 21:05:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Dolphins",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.066427,
+   "realized_clv_retail_frac": -0.230868
   },
   {
    "id": "v3obs-186df4a94f8f7f82",
@@ -13379,7 +14272,53 @@
    "quote_updated": "2026-12-06 15:55:29",
    "quote_age_min": 4.6,
    "benchmark_max_age_min": 13.4,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 0.5,
+     "odds_side": 152,
+     "odds_other": -203,
+     "fair_p": 0.37197996464348854,
+     "quote_updated": "2026-12-06 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 0.5,
+     "fair_p": 0.40342611177793697,
+     "fair_other": 0.5965738882220631,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 147,
+       "odds_other": -153,
+       "updated": "2026-12-06 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 144,
+       "odds_other": -150,
+       "updated": "2026-12-06 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.089251,
+   "realized_clv_retail_frac": 0.004346
   },
   {
    "id": "v3obs-a928f20650308fe8",
@@ -13412,7 +14351,53 @@
    "quote_updated": "2026-12-07 15:56:33",
    "quote_age_min": 3.5,
    "benchmark_max_age_min": 5.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 127,
+     "odds_other": -172,
+     "fair_p": 0.4106032244429685,
+     "quote_updated": "2026-12-08 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.44602507171768774,
+     "fair_other": 0.5539749282823123,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 122,
+       "odds_other": -127,
+       "updated": "2026-12-08 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 122,
+       "odds_other": -127,
+       "updated": "2026-12-08 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.146284,
+   "realized_clv_retail_frac": 0.05525
   },
   {
    "id": "v3obs-36d11ecea001a5a3",
@@ -13445,7 +14430,26 @@
    "quote_updated": "2026-12-10 15:52:25",
    "quote_age_min": 7.7,
    "benchmark_max_age_min": 14.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 13.5,
+     "odds_side": -116,
+     "odds_other": -114,
+     "fair_p": 0.5020223264843877,
+     "quote_updated": "2026-12-11 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.019861
   },
   {
    "id": "v3obs-4c4ced0aa4f2d962",
@@ -13478,7 +14482,53 @@
    "quote_updated": "2026-12-10 15:59:20",
    "quote_age_min": 0.8,
    "benchmark_max_age_min": 14.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": 105,
+     "odds_other": -136,
+     "fair_p": 0.45843045843045843,
+     "quote_updated": "2026-12-11 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "fair_p": 0.4547453971310762,
+     "fair_other": 0.5452546028689238,
+     "operators": [
+      38,
+      60
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 118,
+       "odds_other": -132,
+       "updated": "2026-12-11 03:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 115,
+       "odds_other": -117,
+       "updated": "2026-12-11 03:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.045035,
+   "realized_clv_retail_frac": -0.037296
   },
   {
    "id": "v3obs-aa3a458c198b544c",
@@ -13513,7 +14563,60 @@
    "quote_updated": "2026-12-10 15:59:29",
    "quote_age_min": 0.6,
    "benchmark_max_age_min": 14.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -119,
+     "odds_other": -111,
+     "fair_p": 0.5080942166821806,
+     "quote_updated": "2026-12-11 03:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.49514563106796117,
+     "fair_other": 0.5048543689320388,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -104,
+       "odds_other": -102,
+       "updated": "2026-12-11 03:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-11 03:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-11 03:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.183398,
+   "realized_clv_retail_frac": 0.214345
   },
   {
    "id": "v3obs-80bde1e093eefe9c",
@@ -13546,7 +14649,53 @@
    "quote_updated": "2026-12-10 15:52:23",
    "quote_age_min": 7.7,
    "benchmark_max_age_min": 8.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -173,
+     "odds_other": 130,
+     "fair_p": 0.5930839171262483,
+     "quote_updated": "2026-12-11 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5941558441558442,
+     "fair_other": 0.4058441558441559,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.022518,
+   "realized_clv_retail_frac": -0.024281
   },
   {
    "id": "v3obs-248712e0730b6f04",
@@ -13579,7 +14728,53 @@
    "quote_updated": "2026-12-10 15:54:13",
    "quote_age_min": 5.9,
    "benchmark_max_age_min": 8.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -173,
+     "odds_other": 130,
+     "fair_p": 0.5930839171262483,
+     "quote_updated": "2026-12-11 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5941558441558442,
+     "fair_other": 0.4058441558441559,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.04575,
+   "realized_clv_retail_frac": -0.047471
   },
   {
    "id": "v3obs-ef7d0f7f1bd93b91",
@@ -13612,7 +14807,53 @@
    "quote_updated": "2026-12-10 15:34:33",
    "quote_age_min": 25.6,
    "benchmark_max_age_min": 8.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -173,
+     "odds_other": 130,
+     "fair_p": 0.5930839171262483,
+     "quote_updated": "2026-12-11 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5941558441558442,
+     "fair_other": 0.4058441558441559,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-11 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.04575,
+   "realized_clv_retail_frac": -0.047471
   },
   {
    "id": "v3obs-29a2e8c69f7ea273",
@@ -13645,7 +14886,53 @@
    "quote_updated": "2026-12-10 15:52:37",
    "quote_age_min": 7.5,
    "benchmark_max_age_min": 14.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 110,
+     "odds_other": -147,
+     "fair_p": 0.44448443404714777,
+     "quote_updated": "2026-12-11 03:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.45609565681883557,
+     "fair_other": 0.5439043431811645,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 117,
+       "odds_other": -122,
+       "updated": "2026-12-11 03:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 117,
+       "odds_other": -122,
+       "updated": "2026-12-11 03:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.026215,
+   "realized_clv_retail_frac": 9e-05
   },
   {
    "id": "v3obs-7c0042c168ee4cd0",
@@ -13678,7 +14965,53 @@
    "quote_updated": "2026-12-10 15:59:29",
    "quote_age_min": 0.6,
    "benchmark_max_age_min": 14.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 110,
+     "odds_other": -147,
+     "fair_p": 0.44448443404714777,
+     "quote_updated": "2026-12-11 03:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.45609565681883557,
+     "fair_other": 0.5439043431811645,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 117,
+       "odds_other": -122,
+       "updated": "2026-12-11 03:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 117,
+       "odds_other": -122,
+       "updated": "2026-12-11 03:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.026215,
+   "realized_clv_retail_frac": 9e-05
   },
   {
    "id": "v3obs-c3d42d3970a8124d",
@@ -13711,7 +15044,26 @@
    "quote_updated": "2026-12-10 15:58:42",
    "quote_age_min": 1.4,
    "benchmark_max_age_min": 7.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 21.5,
+     "odds_side": -130,
+     "odds_other": 100,
+     "fair_p": 0.5306122448979592,
+     "quote_updated": "2026-12-11 01:15:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.035957
   },
   {
    "id": "v3obs-b20997d5d9da137e",
@@ -13744,7 +15096,53 @@
    "quote_updated": "2026-12-10 16:00:03",
    "quote_age_min": 0.1,
    "benchmark_max_age_min": 3.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": 105,
+     "odds_other": -140,
+     "fair_p": 0.4554079696394686,
+     "quote_updated": "2026-12-11 01:15:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.4654554814354047,
+     "fair_other": 0.5345445185645954,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-12-11 01:15:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-12-11 01:15:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.037966,
+   "realized_clv_retail_frac": 0.01556
   },
   {
    "id": "v3obs-a43af6ca36f88987",
@@ -13777,7 +15175,26 @@
    "quote_updated": "2026-12-12 15:55:25",
    "quote_age_min": 4.7,
    "benchmark_max_age_min": 13.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -128,
+     "odds_other": 100,
+     "fair_p": 0.5289256198347108,
+     "quote_updated": "2026-12-12 22:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.007105
   },
   {
    "id": "v3obs-2c539a6efd95afe8",
@@ -13810,7 +15227,26 @@
    "quote_updated": "2026-12-12 15:55:45",
    "quote_age_min": 4.4,
    "benchmark_max_age_min": 10.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 14.5,
+     "odds_side": -111,
+     "odds_other": -120,
+     "fair_p": 0.49095295536791317,
+     "quote_updated": "2026-12-13 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.018094
   },
   {
    "id": "v3obs-a17a3704f52f7b99",
@@ -13844,7 +15280,60 @@
    "quote_updated": "2026-12-12 15:59:24",
    "quote_age_min": 0.7,
    "benchmark_max_age_min": 12.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -121,
+     "odds_other": -109,
+     "fair_p": 0.5121511604358217,
+     "quote_updated": "2026-12-12 22:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.5048543689320388,
+     "fair_other": 0.49514563106796117,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -106,
+       "odds_other": 102,
+       "updated": "2026-12-12 22:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-12 22:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-12 22:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.095534,
+   "realized_clv_retail_frac": 0.111368
   },
   {
    "id": "v3obs-2788f083c2ae3995",
@@ -13877,7 +15366,26 @@
    "quote_updated": "2026-12-12 15:59:11",
    "quote_age_min": 0.9,
    "benchmark_max_age_min": 13.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -143,
+     "odds_other": 111,
+     "fair_p": 0.5539074403833091,
+     "quote_updated": "2026-12-13 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.05746
   },
   {
    "id": "v3obs-f9f81899f90db4f0",
@@ -13910,7 +15418,60 @@
    "quote_updated": "2026-12-12 15:55:29",
    "quote_age_min": 4.6,
    "benchmark_max_age_min": 12.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -148,
+     "odds_other": 112,
+     "fair_p": 0.5585303332383936,
+     "quote_updated": "2026-12-13 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5675675675675677,
+     "fair_other": 0.43243243243243246,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -140,
+       "odds_other": 125,
+       "updated": "2026-12-13 00:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -133,
+       "odds_other": 127,
+       "updated": "2026-12-13 00:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -138,
+       "odds_other": 133,
+       "updated": "2026-12-13 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.025283,
+   "realized_clv_retail_frac": 0.008958
   },
   {
    "id": "v3obs-1744f8458a7aea51",
@@ -13943,7 +15504,53 @@
    "quote_updated": "2026-12-12 15:55:31",
    "quote_age_min": 4.6,
    "benchmark_max_age_min": 12.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -160,
+     "odds_other": 117,
+     "fair_p": 0.5718050065876153,
+     "quote_updated": "2026-12-13 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.6037151702786379,
+     "fair_other": 0.3962848297213623,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -156,
+       "odds_other": 150,
+       "updated": "2026-12-13 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -156,
+       "odds_other": 150,
+       "updated": "2026-12-13 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.157582,
+   "realized_clv_retail_frac": 0.096397
   },
   {
    "id": "v3obs-1fc7cecdbc922e9d",
@@ -13976,7 +15583,53 @@
    "quote_updated": "2026-12-12 15:57:57",
    "quote_age_min": 2.2,
    "benchmark_max_age_min": 12.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -105,
+     "odds_other": -125,
+     "fair_p": 0.4796954314720812,
+     "quote_updated": "2026-12-13 02:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.48051110557428284,
+     "fair_other": 0.5194888944257172,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 104,
+       "odds_other": -108,
+       "updated": "2026-12-13 02:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 108,
+       "odds_other": -113,
+       "updated": "2026-12-13 02:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.047514,
+   "realized_clv_retail_frac": 0.045736
   },
   {
    "id": "v3obs-0ad292b582f7335e",
@@ -14009,7 +15662,26 @@
    "quote_updated": "2026-12-12 15:56:31",
    "quote_age_min": 3.6,
    "benchmark_max_age_min": 12.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 100,
+     "odds_other": -132,
+     "fair_p": 0.4677419354838709,
+     "quote_updated": "2026-12-13 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.145968
   },
   {
    "id": "v3obs-34b3db9adab82fb5",
@@ -14042,7 +15714,53 @@
    "quote_updated": "2026-12-12 15:59:11",
    "quote_age_min": 0.9,
    "benchmark_max_age_min": 12.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 24.5,
+     "odds_side": -122,
+     "odds_other": -105,
+     "fair_p": 0.517591059602649,
+     "quote_updated": "2026-12-13 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 24.5,
+     "fair_p": 0.5194888944257172,
+     "fair_other": 0.48051110557428284,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-13 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -113,
+       "odds_other": 108,
+       "updated": "2026-12-13 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.049368,
+   "realized_clv_retail_frac": 0.045534
   },
   {
    "id": "v3obs-6f595ed3dbf4b6a8",
@@ -14109,7 +15827,53 @@
    "quote_updated": "2026-12-13 15:55:23",
    "quote_age_min": 4.7,
    "benchmark_max_age_min": 9.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -107,
+     "odds_other": -125,
+     "fair_p": 0.481981981981982,
+     "quote_updated": "2026-12-13 23:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.5,
+     "fair_other": 0.5,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-13 23:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-13 23:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.035,
+   "realized_clv_retail_frac": -0.002297
   },
   {
    "id": "v3obs-1e035692c8b5c4b2",
@@ -14142,7 +15906,26 @@
    "quote_updated": "2026-12-13 15:55:24",
    "quote_age_min": 4.7,
    "benchmark_max_age_min": 9.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 112,
+     "odds_other": -151,
+     "fair_p": 0.43948732315450345,
+     "quote_updated": "2026-12-13 23:26:51",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.010821
   },
   {
    "id": "v3obs-16e3aada48789fff",
@@ -14177,7 +15960,67 @@
    "quote_updated": "2026-12-13 15:58:24",
    "quote_age_min": 1.7,
    "benchmark_max_age_min": 12.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": -175,
+     "odds_other": 146,
+     "fair_p": 0.6173395948191994,
+     "quote_updated": "2026-12-13 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.6252629443861236,
+     "fair_other": 0.37473705561387655,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -168,
+       "odds_other": 164,
+       "updated": "2026-12-13 18:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -170,
+       "odds_other": 167,
+       "updated": "2026-12-13 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -170,
+       "odds_other": 163,
+       "updated": "2026-12-13 18:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -170,
+       "odds_other": 163,
+       "updated": "2026-12-13 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Broncos",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.068712,
+   "realized_clv_retail_frac": 0.055169
   },
   {
    "id": "v3obs-aee9766bbb125e36",
@@ -14244,7 +16087,53 @@
    "quote_updated": "2026-12-13 15:57:41",
    "quote_age_min": 2.4,
    "benchmark_max_age_min": 4.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -130,
+     "odds_other": -101,
+     "fair_p": 0.5293760129659644,
+     "quote_updated": "2026-12-13 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.5633242481962017,
+     "fair_other": 0.4366757518037981,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -133,
+       "odds_other": 125,
+       "updated": "2026-12-13 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -133,
+       "odds_other": 127,
+       "updated": "2026-12-13 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.013984,
+   "realized_clv_retail_frac": -0.047123
   },
   {
    "id": "v3obs-a6c196ddf298a01f",
@@ -14312,7 +16201,67 @@
    "quote_updated": "2026-12-14 15:53:19",
    "quote_age_min": 6.8,
    "benchmark_max_age_min": 12.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": -102,
+     "odds_other": -117,
+     "fair_p": 0.4825243727401038,
+     "quote_updated": "2026-12-15 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.48904500673968787,
+     "fair_other": 0.5109549932603121,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 104,
+       "odds_other": -109,
+       "updated": "2026-12-15 01:30:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 104,
+       "odds_other": -106,
+       "updated": "2026-12-15 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -108,
+       "updated": "2026-12-15 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 100,
+       "odds_other": -108,
+       "updated": "2026-12-15 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Knicks",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.271517,
+   "realized_clv_retail_frac": 0.254563
   },
   {
    "id": "v3obs-e70cbca38664510a",
@@ -14346,7 +16295,53 @@
    "quote_updated": "2026-12-14 15:55:40",
    "quote_age_min": 4.4,
    "benchmark_max_age_min": 5.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 9.5,
+     "odds_side": -106,
+     "odds_other": -125,
+     "fair_p": 0.4808467741935484,
+     "quote_updated": "2026-12-15 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 9.5,
+     "fair_p": 0.47268589019684537,
+     "fair_other": 0.5273141098031547,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 106,
+       "odds_other": -111,
+       "updated": "2026-12-15 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-12-15 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.116283,
+   "realized_clv_retail_frac": -0.101026
   },
   {
    "id": "v3obs-a715ae5fd1e54af6",
@@ -14380,7 +16375,60 @@
    "quote_updated": "2026-12-14 15:57:12",
    "quote_age_min": 2.9,
    "benchmark_max_age_min": 7.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -102,
+     "odds_other": -131,
+     "fair_p": 0.47101391332160564,
+     "quote_updated": "2026-12-15 02:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.4827086071703758,
+     "fair_other": 0.5172913928296243,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 102,
+       "odds_other": -113,
+       "updated": "2026-12-15 02:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-15 02:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 108,
+       "odds_other": -113,
+       "updated": "2026-12-15 02:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.07644,
+   "realized_clv_retail_frac": 0.050361
   },
   {
    "id": "v3obs-933959386c43d709",
@@ -14413,7 +16461,26 @@
    "quote_updated": "2026-12-15 15:53:28",
    "quote_age_min": 6.6,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.011158
   },
   {
    "id": "v3obs-5b3a779390220aab",
@@ -14446,7 +16513,26 @@
    "quote_updated": "2026-12-15 15:53:04",
    "quote_age_min": 7.0,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.019249
   },
   {
    "id": "v3obs-35bcb21c2005fd89",
@@ -14479,7 +16565,26 @@
    "quote_updated": "2026-12-15 15:52:46",
    "quote_age_min": 7.3,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.023288
   },
   {
    "id": "v3obs-48cfab1b598a15d1",
@@ -14512,7 +16617,26 @@
    "quote_updated": "2026-12-15 15:52:02",
    "quote_age_min": 8.1,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.027257
   },
   {
    "id": "v3obs-04050388d9aeca3a",
@@ -14545,7 +16669,26 @@
    "quote_updated": "2026-12-15 15:53:07",
    "quote_age_min": 7.0,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.027257
   },
   {
    "id": "v3obs-888dbc4dbb3ba943",
@@ -14578,7 +16721,26 @@
    "quote_updated": "2026-12-15 15:54:27",
    "quote_age_min": 5.7,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.031157
   },
   {
    "id": "v3obs-2c0e02a16626fec8",
@@ -14611,7 +16773,26 @@
    "quote_updated": "2026-12-15 15:54:52",
    "quote_age_min": 5.2,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.038759
   },
   {
    "id": "v3obs-f7900019e5fe2a68",
@@ -14644,7 +16825,26 @@
    "quote_updated": "2026-12-15 15:51:30",
    "quote_age_min": 8.6,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.046108
   },
   {
    "id": "v3obs-c3216a12871c7420",
@@ -14677,7 +16877,26 @@
    "quote_updated": "2026-12-15 15:55:43",
    "quote_age_min": 4.4,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.063452
   },
   {
    "id": "v3obs-69231e2c0a282623",
@@ -14710,7 +16929,26 @@
    "quote_updated": "2026-12-15 15:55:51",
    "quote_age_min": 4.3,
    "benchmark_max_age_min": 7.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-15 23:42:16",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.094285
   },
   {
    "id": "v3obs-c0f16452116026d2",
@@ -14744,7 +16982,49 @@
    "quote_updated": "2026-12-16 15:39:34",
    "quote_age_min": 20.5,
    "benchmark_max_age_min": 11.5,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 216.5,
+     "fair_p": 0.515762611241066,
+     "fair_other": 0.48423738875893424,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -108,
+       "odds_other": 105,
+       "updated": "2026-12-17 00:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -113,
+       "odds_other": 104,
+       "updated": "2026-12-17 00:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-17 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.031525,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-63c0644f97844edd",
@@ -14810,7 +17090,53 @@
    "quote_updated": "2026-12-16 15:55:49",
    "quote_age_min": 4.3,
    "benchmark_max_age_min": 10.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -149,
+     "odds_other": 114,
+     "fair_p": 0.5615116401930054,
+     "quote_updated": "2026-12-17 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5841287155713116,
+     "fair_other": 0.41587128442868826,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -144,
+       "odds_other": 138,
+       "updated": "2026-12-17 00:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -144,
+       "odds_other": 138,
+       "updated": "2026-12-17 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.02665,
+   "realized_clv_retail_frac": -0.013101
   },
   {
    "id": "v3obs-2f2941c0f5357891",
@@ -14843,7 +17169,53 @@
    "quote_updated": "2026-12-16 15:45:05",
    "quote_age_min": 15.0,
    "benchmark_max_age_min": 10.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -149,
+     "odds_other": 114,
+     "fair_p": 0.5615116401930054,
+     "quote_updated": "2026-12-17 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5841287155713116,
+     "fair_other": 0.41587128442868826,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -144,
+       "odds_other": 138,
+       "updated": "2026-12-17 00:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -144,
+       "odds_other": 138,
+       "updated": "2026-12-17 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.016817,
+   "realized_clv_retail_frac": -0.022554
   },
   {
    "id": "v3obs-e8f12eb98f955e7a",
@@ -14878,7 +17250,60 @@
    "quote_updated": "2026-12-16 15:57:13",
    "quote_age_min": 2.9,
    "benchmark_max_age_min": 11.5,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -151,
+     "odds_other": 112,
+     "fair_p": 0.5605126768454965,
+     "quote_updated": "2026-12-17 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.572377399690656,
+     "fair_other": 0.427622600309344,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -135,
+       "odds_other": 133,
+       "updated": "2026-12-17 01:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -144,
+       "odds_other": 133,
+       "updated": "2026-12-17 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -133,
+       "odds_other": 127,
+       "updated": "2026-12-17 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.128084,
+   "realized_clv_retail_frac": 0.1047
   },
   {
    "id": "v3obs-e69d52d97d6d3fdd",
@@ -14912,7 +17337,60 @@
    "quote_updated": "2026-12-16 15:57:25",
    "quote_age_min": 2.7,
    "benchmark_max_age_min": 10.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -105,
+     "odds_other": -125,
+     "fair_p": 0.4796954314720812,
+     "quote_updated": "2026-12-17 02:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5048543689320388,
+     "fair_other": 0.49514563106796117,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 100,
+       "odds_other": -108,
+       "updated": "2026-12-17 02:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-17 02:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-17 02:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.07534,
+   "realized_clv_retail_frac": 0.021751
   },
   {
    "id": "v3obs-0444658f7e9a66ee",
@@ -14945,7 +17423,60 @@
    "quote_updated": "2026-12-16 15:55:39",
    "quote_age_min": 4.5,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.132499,
+   "realized_clv_retail_frac": 0.060549
   },
   {
    "id": "v3obs-6867f172cad37355",
@@ -14978,7 +17509,60 @@
    "quote_updated": "2026-12-16 15:52:22",
    "quote_age_min": 7.7,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.121713,
+   "realized_clv_retail_frac": 0.050448
   },
   {
    "id": "v3obs-c3ce9d642d819f10",
@@ -15011,7 +17595,60 @@
    "quote_updated": "2026-12-16 15:35:35",
    "quote_age_min": 24.5,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.110928,
+   "realized_clv_retail_frac": 0.040348
   },
   {
    "id": "v3obs-e74b0ca478165cc8",
@@ -15044,7 +17681,60 @@
    "quote_updated": "2026-12-16 15:54:22",
    "quote_age_min": 5.7,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.105535,
+   "realized_clv_retail_frac": 0.035298
   },
   {
    "id": "v3obs-cc9165b6b96ba947",
@@ -15077,7 +17767,60 @@
    "quote_updated": "2026-12-16 15:57:10",
    "quote_age_min": 2.9,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.089356,
+   "realized_clv_retail_frac": 0.020147
   },
   {
    "id": "v3obs-711b488712f4ded2",
@@ -15110,7 +17853,60 @@
    "quote_updated": "2026-12-16 15:52:16",
    "quote_age_min": 7.8,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.078571,
+   "realized_clv_retail_frac": 0.010047
   },
   {
    "id": "v3obs-aff8c33e1f4bbf24",
@@ -15143,7 +17939,60 @@
    "quote_updated": "2026-12-16 15:51:57",
    "quote_age_min": 8.2,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.057829,
+   "realized_clv_retail_frac": -0.009377
   },
   {
    "id": "v3obs-78545c6daa850e5e",
@@ -15176,7 +18025,60 @@
    "quote_updated": "2026-12-16 15:56:36",
    "quote_age_min": 3.5,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.05289,
+   "realized_clv_retail_frac": -0.014002
   },
   {
    "id": "v3obs-ea0d2f675850d9d2",
@@ -15209,7 +18111,60 @@
    "quote_updated": "2026-12-16 15:56:53",
    "quote_age_min": 3.2,
    "benchmark_max_age_min": 11.7,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -118,
+     "odds_other": -113,
+     "fair_p": 0.5050233081498151,
+     "quote_updated": "2026-12-17 01:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.539285269580376,
+     "fair_other": 0.46071473041962396,
+     "operators": [
+      38,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -122,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-17 01:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-17 01:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.05289,
+   "realized_clv_retail_frac": -0.014002
   },
   {
    "id": "v3obs-fa4d3fe2a65954f5",
@@ -15309,7 +18264,42 @@
    "quote_updated": "2026-12-17 15:55:54",
    "quote_age_min": 4.7,
    "benchmark_max_age_min": 16.5,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 11.5,
+     "fair_p": 0.5797948025653713,
+     "fair_other": 0.4202051974346287,
+     "operators": [
+      38,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -148,
+       "odds_other": 132,
+       "updated": "2026-12-18 00:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -144,
+       "odds_other": 133,
+       "updated": "2026-12-18 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.029248,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-708fe749d591a9d3",
@@ -15342,7 +18332,53 @@
    "quote_updated": "2026-12-17 15:50:07",
    "quote_age_min": 10.4,
    "benchmark_max_age_min": 16.5,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": 120,
+     "odds_other": -160,
+     "fair_p": 0.4248366013071895,
+     "quote_updated": "2026-12-18 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.4304683446020863,
+     "fair_other": 0.5695316553979137,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 127,
+       "odds_other": -133,
+       "updated": "2026-12-18 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 133,
+       "odds_other": -138,
+       "updated": "2026-12-18 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.033124,
+   "realized_clv_retail_frac": 0.019608
   },
   {
    "id": "v3obs-7c2ab17f9a09fc27",
@@ -15441,7 +18477,26 @@
    "quote_updated": "2026-12-17 15:55:56",
    "quote_age_min": 4.6,
    "benchmark_max_age_min": 15.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -161,
+     "odds_other": 122,
+     "fair_p": 0.5779567284369846,
+     "quote_updated": "2026-12-18 02:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.100956
   },
   {
    "id": "v3obs-89483d549081fba1",
@@ -15476,7 +18531,67 @@
    "quote_updated": "2026-12-17 15:58:35",
    "quote_age_min": 2.0,
    "benchmark_max_age_min": 11.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": 385,
+     "odds_other": -512,
+     "fair_p": 0.1774607690585815,
+     "quote_updated": "2026-12-18 01:15:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.190555377085832,
+     "fair_other": 0.8094446229141681,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 425,
+       "odds_other": -430,
+       "updated": "2026-12-18 01:15:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 413,
+       "odds_other": -426,
+       "updated": "2026-12-18 01:15:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 400,
+       "odds_other": -456,
+       "updated": "2026-12-18 01:15:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 400,
+       "odds_other": -426,
+       "updated": "2026-12-18 01:15:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Chargers",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.219554,
+   "realized_clv_retail_frac": 0.135749
   },
   {
    "id": "v3obs-07677b7e88b5abc7",
@@ -15542,7 +18657,26 @@
    "quote_updated": "2026-12-18 15:59:32",
    "quote_age_min": 0.6,
    "benchmark_max_age_min": 17.4,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -147,
+     "odds_other": 110,
+     "fair_p": 0.5555155659528523,
+     "quote_updated": "2026-12-19 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.036017
   },
   {
    "id": "v3obs-3d4ecd71532c351e",
@@ -15576,7 +18710,53 @@
    "quote_updated": "2026-12-18 15:59:32",
    "quote_age_min": 0.6,
    "benchmark_max_age_min": 17.4,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -110,
+     "odds_other": -125,
+     "fair_p": 0.48529411764705876,
+     "quote_updated": "2026-12-19 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.46382123386315444,
+     "fair_other": 0.5361787661368456,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 108,
+       "odds_other": -117,
+       "updated": "2026-12-19 00:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 113,
+       "odds_other": -127,
+       "updated": "2026-12-19 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.072358,
+   "realized_clv_retail_frac": -0.029412
   },
   {
    "id": "v3obs-e49487d7af7a0194",
@@ -15643,7 +18823,26 @@
    "quote_updated": "2026-12-18 15:37:24",
    "quote_age_min": 22.7,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.028302
   },
   {
    "id": "v3obs-95399d8b2c5c2d9e",
@@ -15676,7 +18875,26 @@
    "quote_updated": "2026-12-18 15:59:02",
    "quote_age_min": 1.1,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.041284
   },
   {
    "id": "v3obs-3d53f69fcb015bd8",
@@ -15709,7 +18927,26 @@
    "quote_updated": "2026-12-18 15:52:41",
    "quote_age_min": 7.4,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.045455
   },
   {
    "id": "v3obs-658f37347dc6f16e",
@@ -15742,7 +18979,26 @@
    "quote_updated": "2026-12-18 15:57:03",
    "quote_age_min": 3.1,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.045455
   },
   {
    "id": "v3obs-eec871a6c6226fef",
@@ -15775,7 +19031,26 @@
    "quote_updated": "2026-12-18 15:54:55",
    "quote_age_min": 5.2,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.061404
   },
   {
    "id": "v3obs-0df2ed583ad41824",
@@ -15808,7 +19083,26 @@
    "quote_updated": "2026-12-18 15:54:17",
    "quote_age_min": 5.8,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.061404
   },
   {
    "id": "v3obs-6b05b07b5cd844ba",
@@ -15841,7 +19135,26 @@
    "quote_updated": "2026-12-18 15:54:25",
    "quote_age_min": 5.7,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.065217
   },
   {
    "id": "v3obs-726e50bb23d98751",
@@ -15874,7 +19187,26 @@
    "quote_updated": "2026-12-18 15:59:20",
    "quote_age_min": 0.8,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.065217
   },
   {
    "id": "v3obs-3e7057d0dbf7b650",
@@ -15907,7 +19239,26 @@
    "quote_updated": "2026-12-18 15:59:45",
    "quote_age_min": 0.4,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.076271
   },
   {
    "id": "v3obs-cc217b28010622fb",
@@ -15940,7 +19291,26 @@
    "quote_updated": "2026-12-18 15:56:36",
    "quote_age_min": 3.5,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 6.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.083333
   },
   {
    "id": "v3obs-c8e45cf7205c52de",
@@ -15973,7 +19343,60 @@
    "quote_updated": "2026-12-18 15:52:41",
    "quote_age_min": 7.4,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -127,
+     "odds_other": 101,
+     "fair_p": 0.5293093080639476,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5483396008675064,
+     "fair_other": 0.45166039913249373,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -122,
+       "odds_other": 117,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -127,
+       "odds_other": 122,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.042339,
+   "realized_clv_retail_frac": 0.006165
   },
   {
    "id": "v3obs-c8e26e3d0b29b239",
@@ -16006,7 +19429,60 @@
    "quote_updated": "2026-12-18 15:59:45",
    "quote_age_min": 0.4,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -127,
+     "odds_other": 101,
+     "fair_p": 0.5293093080639476,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5483396008675064,
+     "fair_other": 0.45166039913249373,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -122,
+       "odds_other": 117,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -127,
+       "odds_other": 122,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.033596,
+   "realized_clv_retail_frac": -0.002275
   },
   {
    "id": "v3obs-637f16c4d2602b87",
@@ -16039,7 +19515,26 @@
    "quote_updated": "2026-12-18 15:54:07",
    "quote_age_min": 6.0,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": 105,
+     "odds_other": -140,
+     "fair_p": 0.4554079696394686,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.043643
   },
   {
    "id": "v3obs-11c4155ac6c8e47c",
@@ -16072,7 +19567,26 @@
    "quote_updated": "2026-12-18 15:57:48",
    "quote_age_min": 2.3,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": 105,
+     "odds_other": -140,
+     "fair_p": 0.4554079696394686,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.043643
   },
   {
    "id": "v3obs-434307e58492501f",
@@ -16105,7 +19619,26 @@
    "quote_updated": "2026-12-18 15:59:03",
    "quote_age_min": 1.1,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": 105,
+     "odds_other": -140,
+     "fair_p": 0.4554079696394686,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": -0.043643
   },
   {
    "id": "v3obs-499ff8e9920cff9d",
@@ -16138,7 +19671,26 @@
    "quote_updated": "2026-12-18 15:59:49",
    "quote_age_min": 0.3,
    "benchmark_max_age_min": 9.5,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -110,
+     "odds_other": -120,
+     "fair_p": 0.48987854251012153,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.077733
   },
   {
    "id": "v3obs-b2caf9dd39ac1973",
@@ -16172,7 +19724,53 @@
    "quote_updated": "2026-12-18 15:37:53",
    "quote_age_min": 22.2,
    "benchmark_max_age_min": 4.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -110,
+     "odds_other": -121,
+     "fair_p": 0.48893805309734506,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.49514563106796117,
+     "fair_other": 0.5048543689320388,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.05466,
+   "realized_clv_retail_frac": 0.041438
   },
   {
    "id": "v3obs-684cb22d33c70529",
@@ -16205,7 +19803,42 @@
    "quote_updated": "2026-12-18 15:59:43",
    "quote_age_min": 0.4,
    "benchmark_max_age_min": 15.1,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.5891422798635779,
+     "fair_other": 0.4108577201364221,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -150,
+       "odds_other": 144,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -144,
+       "odds_other": 138,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.053034,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-4c4813e4da0a3e11",
@@ -16238,7 +19871,53 @@
    "quote_updated": "2026-12-18 15:52:34",
    "quote_age_min": 7.5,
    "benchmark_max_age_min": 15.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-19 00:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.49798312510250664,
+     "fair_other": 0.5020168748974934,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -113,
+       "odds_other": 108,
+       "updated": "2026-12-19 00:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 108,
+       "odds_other": -117,
+       "updated": "2026-12-19 00:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Over",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.120462,
+   "realized_clv_retail_frac": 0.170685
   },
   {
    "id": "v3obs-2d2f0c63b716f1f7",
@@ -16272,7 +19951,53 @@
    "quote_updated": "2026-12-18 15:59:45",
    "quote_age_min": 0.4,
    "benchmark_max_age_min": 17.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": 106,
+     "odds_other": -140,
+     "fair_p": 0.45420136260408783,
+     "quote_updated": "2026-12-19 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.4704297316113726,
+     "fair_other": 0.5295702683886274,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 113,
+       "odds_other": -117,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 108,
+       "odds_other": -113,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.020833,
+   "realized_clv_retail_frac": -0.014383
   },
   {
    "id": "v3obs-1b70af54f7112798",
@@ -16305,7 +20030,42 @@
    "quote_updated": "2026-12-18 15:37:55",
    "quote_age_min": 22.2,
    "benchmark_max_age_min": 2.2,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 19.5,
+     "fair_p": 0.5643127670685608,
+     "fair_other": 0.43568723293143924,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -138,
+       "odds_other": 133,
+       "updated": "2026-12-19 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -127,
+       "odds_other": 122,
+       "updated": "2026-12-19 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.063705,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-f58ecb8d7b32a4cf",
@@ -16340,7 +20100,60 @@
    "quote_updated": "2026-12-19 15:58:53",
    "quote_age_min": 1.3,
    "benchmark_max_age_min": 13.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -110,
+     "odds_other": -121,
+     "fair_p": 0.48893805309734506,
+     "quote_updated": "2026-12-20 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.48024891774891776,
+     "fair_other": 0.5197510822510822,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": 111,
+       "odds_other": -122,
+       "updated": "2026-12-20 00:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 104,
+       "odds_other": -113,
+       "updated": "2026-12-20 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 104,
+       "odds_other": -108,
+       "updated": "2026-12-20 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.01549,
+   "realized_clv_retail_frac": 0.002323
   },
   {
    "id": "v3obs-65a0f6eb84d4903e",
@@ -16374,7 +20187,42 @@
    "quote_updated": "2026-12-19 15:57:09",
    "quote_age_min": 3.0,
    "benchmark_max_age_min": 13.1,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.638703278168663,
+     "fair_other": 0.3612967218313369,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -186,
+       "odds_other": 178,
+       "updated": "2026-12-20 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -178,
+       "odds_other": 170,
+       "updated": "2026-12-20 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.149666,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-7433512001c0628a",
@@ -16440,7 +20288,26 @@
    "quote_updated": "2026-12-19 15:57:09",
    "quote_age_min": 3.0,
    "benchmark_max_age_min": 10.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-20 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.07703
   },
   {
    "id": "v3obs-cb6a883a87281408",
@@ -16473,7 +20340,26 @@
    "quote_updated": "2026-12-19 15:56:08",
    "quote_age_min": 4.0,
    "benchmark_max_age_min": 10.9,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 4.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-20 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.040609
   },
   {
    "id": "v3obs-371c0ec5c53075c2",
@@ -16507,7 +20393,53 @@
    "quote_updated": "2026-12-19 15:58:38",
    "quote_age_min": 1.5,
    "benchmark_max_age_min": 13.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -115,
+     "odds_other": -115,
+     "fair_p": 0.5,
+     "quote_updated": "2026-12-20 00:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.5,
+     "fair_other": 0.5,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-20 00:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 100,
+       "odds_other": -104,
+       "updated": "2026-12-20 00:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.08,
+   "realized_clv_retail_frac": 0.08
   },
   {
    "id": "v3obs-340222d8b61b056a",
@@ -16540,7 +20472,53 @@
    "quote_updated": "2026-12-19 15:44:41",
    "quote_age_min": 15.5,
    "benchmark_max_age_min": 13.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -182,
+     "odds_other": 133,
+     "fair_p": 0.6006005155369233,
+     "quote_updated": "2026-12-20 01:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.6335354600580017,
+     "fair_other": 0.36646453994199846,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -178,
+       "odds_other": 170,
+       "updated": "2026-12-20 01:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -178,
+       "odds_other": 170,
+       "updated": "2026-12-20 01:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": -0.000259,
+   "realized_clv_retail_frac": -0.052232
   },
   {
    "id": "v3obs-0c2ae6580897f0fb",
@@ -16575,7 +20553,67 @@
    "quote_updated": "2026-12-19 15:56:17",
    "quote_age_min": 3.9,
    "benchmark_max_age_min": 17.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": 510,
+     "odds_other": -715,
+     "fair_p": 0.1349631983943903,
+     "quote_updated": "2026-12-19 22:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.16249973349998786,
+     "fair_other": 0.8375002665000123,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": 520,
+       "odds_other": -530,
+       "updated": "2026-12-19 22:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": 506,
+       "odds_other": -525,
+       "updated": "2026-12-19 22:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": 488,
+       "odds_other": -525,
+       "updated": "2026-12-19 22:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 488,
+       "odds_other": -525,
+       "updated": "2026-12-19 22:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Eagles",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.096873,
+   "realized_clv_retail_frac": -0.088998
   },
   {
    "id": "v3obs-45688048c68e0fde",
@@ -16609,7 +20647,60 @@
    "quote_updated": "2026-12-19 15:54:36",
    "quote_age_min": 5.5,
    "benchmark_max_age_min": 17.6,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -122,
+     "odds_other": -106,
+     "fair_p": 0.5164392569455861,
+     "quote_updated": "2026-12-20 01:20:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.5143817706387748,
+     "fair_other": 0.48561822936122523,
+     "operators": [
+      38,
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -107,
+       "odds_other": 106,
+       "updated": "2026-12-20 01:20:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -106,
+       "odds_other": 104,
+       "updated": "2026-12-20 01:20:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-20 01:20:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.004269,
+   "realized_clv_retail_frac": 0.008286
   },
   {
    "id": "v3obs-6c4c811d29bdaeb7",
@@ -16675,7 +20766,26 @@
    "quote_updated": "2026-12-20 15:55:19",
    "quote_age_min": 4.8,
    "benchmark_max_age_min": 6.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -105,
+     "odds_other": -125,
+     "fair_p": 0.4796954314720812,
+     "quote_updated": "2026-12-20 20:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": null,
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": null,
+   "realized_clv_retail_frac": 0.00736
   },
   {
    "id": "v3obs-a79193192456fccf",
@@ -16708,7 +20818,60 @@
    "quote_updated": "2026-12-20 15:55:20",
    "quote_age_min": 4.8,
    "benchmark_max_age_min": 10.4,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "odds_side": -114,
+     "odds_other": -117,
+     "fair_p": 0.4969864995178399,
+     "quote_updated": "2026-12-20 21:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 3.5,
+     "fair_p": 0.5143817706387748,
+     "fair_other": 0.48561822936122523,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -113,
+       "odds_other": 104,
+       "updated": "2026-12-20 21:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -108,
+       "odds_other": 100,
+       "updated": "2026-12-20 21:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-20 21:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.028764,
+   "realized_clv_retail_frac": -0.006027
   },
   {
    "id": "v3obs-0f82a223b194d13f",
@@ -16742,7 +20905,67 @@
    "quote_updated": "2026-12-20 15:55:10",
    "quote_age_min": 5.0,
    "benchmark_max_age_min": 12.8,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": -129,
+     "odds_other": -102,
+     "fair_p": 0.5273190869354056,
+     "quote_updated": "2026-12-21 03:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.535706791349313,
+     "fair_other": 0.46429320865068713,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -120,
+       "odds_other": 108,
+       "updated": "2026-12-21 03:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -117,
+       "odds_other": 115,
+       "updated": "2026-12-21 03:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -122,
+       "odds_other": 117,
+       "updated": "2026-12-21 03:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-21 03:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.045904,
+   "realized_clv_retail_frac": 0.029528
   },
   {
    "id": "v3obs-9b0dd7ecbe5d7472",
@@ -16775,7 +20998,42 @@
    "quote_updated": "2026-12-20 15:56:54",
    "quote_age_min": 3.2,
    "benchmark_max_age_min": 11.1,
-   "close": null
+   "close": {
+    "retail_consensus": null,
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.6085548274513082,
+     "fair_other": 0.391445172548692,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -163,
+       "odds_other": 156,
+       "updated": "2026-12-20 20:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -156,
+       "odds_other": 150,
+       "updated": "2026-12-20 20:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.137733,
+   "realized_clv_retail_frac": null
   },
   {
    "id": "v3obs-e57e665c4d62fd2b",
@@ -16808,7 +21066,53 @@
    "quote_updated": "2026-12-20 15:55:20",
    "quote_age_min": 4.8,
    "benchmark_max_age_min": 11.1,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "odds_side": -125,
+     "odds_other": -105,
+     "fair_p": 0.5203045685279188,
+     "quote_updated": "2026-12-20 21:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1.5,
+     "fair_p": 0.5295702683886274,
+     "fair_other": 0.4704297316113726,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": -117,
+       "odds_other": 113,
+       "updated": "2026-12-20 21:00:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -113,
+       "odds_other": 108,
+       "updated": "2026-12-20 21:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.059141,
+   "realized_clv_retail_frac": 0.040609
   },
   {
    "id": "v3obs-220250a0f4b9f8f3",
@@ -16843,7 +21147,67 @@
    "quote_updated": "2026-12-20 15:54:11",
    "quote_age_min": 6.0,
    "benchmark_max_age_min": 18.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "odds_side": -133,
+     "odds_other": 113,
+     "fair_p": 0.5516493688927647,
+     "quote_updated": "2026-12-20 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 1,
+     "fair_p": 0.5466069153242175,
+     "fair_other": 0.45339308467578276,
+     "operators": [
+      38,
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 38,
+       "odds_side": -123,
+       "odds_other": 120,
+       "updated": "2026-12-20 18:00:00"
+      },
+      {
+       "book_id": 60,
+       "odds_side": -120,
+       "odds_other": 117,
+       "updated": "2026-12-20 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -122,
+       "odds_other": 117,
+       "updated": "2026-12-20 18:00:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": -122,
+       "odds_other": 122,
+       "updated": "2026-12-20 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Titans",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.03033,
+   "realized_clv_retail_frac": 0.039835
   },
   {
    "id": "v3obs-049bf94f04f74029",
@@ -16876,7 +21240,53 @@
    "quote_updated": "2026-12-20 15:53:13",
    "quote_age_min": 6.9,
    "benchmark_max_age_min": 9.3,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -134,
+     "odds_other": 102,
+     "fair_p": 0.5363398589205041,
+     "quote_updated": "2026-12-20 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.5511572645749094,
+     "fair_other": 0.44884273542509073,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -127,
+       "odds_other": 117,
+       "updated": "2026-12-20 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -127,
+       "odds_other": 122,
+       "updated": "2026-12-20 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.030424,
+   "realized_clv_retail_frac": 0.002722
   },
   {
    "id": "v3obs-7c823df07736234b",
@@ -16942,7 +21352,53 @@
    "quote_updated": "2026-12-20 15:53:08",
    "quote_age_min": 7.0,
    "benchmark_max_age_min": 9.0,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "odds_side": -137,
+     "odds_other": 102,
+     "fair_p": 0.5386771518667031,
+     "quote_updated": "2026-12-20 18:00:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2026-12-28T02:01:31.926671+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 2.5,
+     "fair_p": 0.5633242481962017,
+     "fair_other": 0.4366757518037981,
+     "operators": [
+      60,
+      68
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -133,
+       "odds_other": 125,
+       "updated": "2026-12-20 18:00:00"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -133,
+       "odds_other": 127,
+       "updated": "2026-12-20 18:00:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-28T02:01:31.926671+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.032761,
+   "realized_clv_retail_frac": -0.012425
   }
  ]
 }
