@@ -1,6 +1,6 @@
 ---
 name: sports-betting-sharp
-description: "V2-SHARP: Find today's best bets using sharp money, steam moves, and reverse line movement only — no ATS trends or expert consensus. High-selectivity model. Compare performance against sports-betting (v1-trends)."
+description: "V2-SHARP: Find today's best bets using cross-book prop gaps, unpriced injuries and (manual runs) reverse line movement only — no ATS trends or expert consensus. High-selectivity model. Compare performance against sports-betting (v1-trends)."
 argument-hint: [sport or "all"]
 allowed-tools: WebSearch, WebFetch, Read, Write, Edit, Bash
 ---
@@ -25,11 +25,11 @@ Markets are efficient. The primary goal is **beating the closing line (positive 
 
 **Edge priority (highest to lowest):**
 1. **Props + cross-book gaps** — the extractor flags a Cross-Book Prop Gap (best line vs consensus ≥ 0.5 units); bet the stale book's price in the gap direction.
-2. **Steam at 3+ books** — `/offers` carries each selection's `opening_line` plus every book's current line, so Steam = **3+ books currently moved off their opening line in the same direction** with no public catalyst. **Never chase steam** — if the book already moved, your entry is the new market price.
+2. **Steam is retired (ADR 0013, 2026-12-27).** Books moving off their opening line is not a pick, at any number of books: 50 steam picks won 40% and closed at worse prices than they were bet. Do not log it, and do not relabel it as another edge type. `tracker.py` rejects it.
 3. **Unpriced injury** — fast-closing window.
 4. **Underdog/under value** — public overweights favorites and overs.
 
-**Hard/Soft RLM are Manual-Run-only** (GLOSSARY.md, ADR 0006): the BettingPros API exposes no public ticket/handle splits, and the sites that do 403 the datacenter IP. A Scheduled Run cannot source Public Ticket Data, so it cannot log an RLM pick — it uses Steam for the sharp game-line signal. A human on a residential IP may still research RLM on a Manual Run.
+**Hard/Soft RLM are Manual-Run-only** (GLOSSARY.md, ADR 0006): the BettingPros API exposes no public ticket/handle splits, and the sites that do 403 the datacenter IP. A Scheduled Run cannot source Public Ticket Data, so it cannot log an RLM pick. A human on a residential IP may still research RLM on a Manual Run.
 
 **Sport scope:**
 - **MLB:** April – October
@@ -44,7 +44,7 @@ Selective by design. 0–2 picks/day is normal. "No signals today" is a valid ou
 
 ## Bet Types
 
-Props are the **primary target**. Totals second. Spreads/ML/1H only with confirmed Steam (3+ books).
+Props are the **primary target**. Game lines (totals, spreads, ML, 1H) only on Signal D or E; with neither, log no game line.
 
 ## Process
 
@@ -85,18 +85,18 @@ Each candidate carries `primary_edge_type`, `side`, `bet_line`, `bet_book` (stal
 
 **Target prop types:** MLB pitcher strikeouts, batter hits, total bases, F5 total · NBA points/assists/rebounds on non-stars.
 
-### 2. Game Line Research — always run, do not skip
+### 2. Game Line Research
 
-Pull games and cross-book offers, and compute Steam from opening-vs-current:
+Pull games and cross-book offers to check for an unpriced injury (Signal D) or an underdog/under fade (Signal E):
 
 ```bash
 python3 "$BP" events MLB "$(date +%F)"        # games + UTC scheduled + probable pitchers
 python3 "$BP" offers <event_id> <market_id>   # per selection: opening_line + every book's current line
 ```
 
-**Steam rule (Scheduled-Run sharp game-line signal):** for a selection, count books whose current line/odds have moved off `opening_line` in the same direction. **3+ books = Steam (Signal C); 4+ = mega steam.** 1–2 books = house noise, discard. No public catalyst (injury/lineup) may explain the move.
+**Line movement is context, never a signal.** `opening_line` versus current tells you whether you are late, not which side to bet.
 
-**RLM:** not available on a Scheduled Run (no Public Ticket Data). Do not log an RLM pick on a scheduled run; note "RLM unavailable — used Steam" if relevant.
+**RLM:** not available on a Scheduled Run (no Public Ticket Data). Do not log an RLM pick on a scheduled run.
 
 ### 3. CLV Check — mandatory for every qualifying pick
 
@@ -117,14 +117,12 @@ Pinnacle is available in the offers feed (`book_id` 2). For a qualifying signal:
 | Signal | Requirement |
 |--------|-------------|
 | **A. Prop gap** | Extractor `cross_book_gap` (≥0.5 units, identifiable stale book). Bet the stale price in the gap direction. |
-| **C. Steam (standard)** | 3+ books moved off `opening_line` same direction, no public catalyst. 1–2 books = discard. |
-| **C+. Steam (mega)** | 4+ books — highest-confidence sharp signal. |
 | **D. Unpriced injury** | Top-3 player out, line not adjusted; or teammate role increase boosting a prop. |
-| **E. Underdog/under value** | Public-favored side, line hasn't moved, sharp indicators point the other way. |
+| **E. Underdog/under value** | Public-favored side, line hasn't moved, sharp indicators other than line movement point the other way. |
 
 **RLM (Hard/Soft)** remains a defined edge but is **Manual-Run-only** — never logged by a Scheduled Run.
 
-**Discard if:** a public injury/lineup explains the move · only 1–2 books moved · line already past value (chasing) · a head-fake reversal · NBA playoff spread on divergence alone.
+**Discard if:** a public injury/lineup explains the move · the only evidence is that books moved · line already past value (chasing) · a head-fake reversal · NBA playoff spread on divergence alone.
 
 ### 6. Score
 
@@ -133,7 +131,6 @@ Pinnacle is available in the offers feed (`book_id` 2). For a qualifying signal:
 **Signal Strength:**
 - Cross-book prop gap 1.0+: **9–10** · gap 0.5–0.9: **8–9**
 - Prop Trend Confirmation (`trend_confirmed`): **+0.5** (cap 10)
-- Steam mega (4+ books): **9–10** · Steam standard (3 books): **7–8** · 1–2 books: **0**
 - Unpriced injury, line stale: **7–8**
 - Underdog/under fade: **6–7**
 - Single-book verified (line shopping incomplete): **−1 to signal score**
@@ -159,13 +156,13 @@ V2 cap: [X/3 used] · Daily cap: [X/5 used across V1+V2]
 ```
 
 If picks: ranked table **# | Bet | Type | Line@Book | Sport | Signal | Score**, then per pick:
-- **Signal**: [details — gap size / steam book count + opening→current / timing]
+- **Signal**: [details — gap size / injury / timing]
 - **Lines**: [book: line · …] → Best: [book]
 - **CLV target**: Entry [X%] vs Pinnacle fair [X%] = [+/−]
 - **Invalidation watch**: [what kills this pick]
 - **Units**: 1u or 2u
 
-If no picks: *"No sharp signals confirmed today. Sitting out is the play."* (or the BettingPros-unavailable notice if the feed was empty).
+If no picks: *"No signals confirmed today. Sitting out is the play."* (or the BettingPros-unavailable notice if the feed was empty).
 
 ### 8. Auto-Log
 
@@ -177,7 +174,7 @@ Never append directly to `$PICKS` — log through the tracker CLI. Pull before l
 - Convert UTC → **AZ (MST, UTC-7 year-round)**: `AZ = UTC − 7h`. No month/DST table — the source is unambiguous UTC.
 - If the event can't be matched with confidence, omit `--game-time`.
 
-**Signal → canonical `primary_edge_type`:** prop gap → `cross_book_gap` · prop trend → `prop_trend` · steam → `steam` · unpriced injury → `matchup_edge` · underdog/under fade → `underdog_fade`. (`hard_rlm`/`soft_rlm` are valid types but Manual-Run-only.)
+**Signal → canonical `primary_edge_type`:** prop gap → `cross_book_gap` · prop trend → `prop_trend` · unpriced injury → `matchup_edge` · underdog/under fade → `underdog_fade`. (`hard_rlm`/`soft_rlm` are valid types but Manual-Run-only.)
 
 ```bash
 python3 ".agents/skills/bet-tracker/tracker.py" log \
@@ -221,7 +218,7 @@ _[X] investigated · [Y] picks · [Z/3] V2 cap · [W/5] daily cap_
 [sport emoji] *[BET TYPE] · [SPORT]*
 *[Bet]*  ·  💰 [Line] @ [Best Book]
 📦 [X]u · Score [X.X] (🟢 7+, 🟡 6-6.9)
-• [Signal — gap size / steam book count + opening→current]
+• [Signal — gap size / injury]
 • Lines: [book: line · …]
 • CLV: Entry [X%] vs Pinnacle [X%] = [+/−]
 ⚠️ _[invalidation]_

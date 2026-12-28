@@ -7,7 +7,7 @@ Analyze sports bets; identify +EV opportunities using data, line movement, and s
 - Value over winners — a bad line on a favorite is worse than a good line on an underdog.
 - Track all bets (win/loss, odds, stake, result) **and CLV** — CLV is the process signal, ROI the outcome signal; both should trend positive.
 - Primary edge: **player props + cross-book line gaps** — books set props with less precision and adjust slower than game lines.
-- Secondary edge: **RLM (70%+ threshold)** and **steam confirmed at 3+ books simultaneously** — single-book moves are noise.
+- Secondary edge: **RLM (70%+ threshold)**, manual runs only. **Steam is retired as a pick signal** (ADR 0013); `tracker.py log` rejects it.
 - No emotional bets (favorite teams, recency bias, chasing losses).
 - **Long-run calibration targets:** 55%+ win rate on spread/total bets; 5–7% ROI over 500+ bets.
 
@@ -19,9 +19,9 @@ NFL / College Football, NBA / College Basketball, MLB, NHL. Add others as needed
 
 | Priority | Type | Notes |
 |----------|------|-------|
-| 🥇 Primary | Player props | Cross-book gaps and prop steam are the most accessible retail edge |
+| 🥇 Primary | Player props | Cross-book gaps are the most accessible retail edge |
 | 🥇 Primary | Alternate lines | Cross-book gaps common here too |
-| 🥈 Secondary | Spread / Moneyline / Total | Only with confirmed RLM (70%+) or 3+ book steam |
+| 🥈 Secondary | Spread / Moneyline / Total | Only with confirmed RLM (70%+) or an unpriced injury |
 | 🥈 Secondary | 1st half / 1st quarter | Same signals as game lines |
 | ⚠️ Use sparingly | Parlays | Only when legs have confirmed independent signals |
 
@@ -30,7 +30,7 @@ NFL / College Football, NBA / College Basketball, MLB, NHL. Add others as needed
 | Skill | Purpose |
 |-------|---------|
 | `/sports-betting` | V1-Trends: picks using ATS trends, expert consensus, situational angles, line movement |
-| `/sports-betting-sharp` | V2-Sharp: props + cross-book gaps first; RLM (70%+) and steam (3+ books) for game lines — high selectivity |
+| `/sports-betting-sharp` | V2-Sharp: props + cross-book gaps first; game lines only on RLM (70%+, manual) or unpriced injury — high selectivity |
 | `/bet-tracker` | Log picks, record results, compare ROI between V1 and V2 |
 
 ## Development Workflow (engineering changes)
@@ -122,8 +122,7 @@ Tabs:
 - **CLV:** compare bet line vs. closing line (both as implied probability). Positive CLV = better price than market settled at = good process; consistent positive CLV long-term means real edge regardless of short-term variance.
 - **Props + cross-book gaps:** books set prop lines with less precision. A 0.5+ unit gap across DK / FanDuel / BetMGM means sharps already hit one book — target the stale price before it closes.
 - **RLM threshold: 70%+ with line move confirmation.** Splits show # of bets, not dollar handle — 80/20 on tickets may be 55/45 on dollars. Always require actual line movement to confirm RLM.
-- **Steam requires 3+ books simultaneously.** 1–2 books = noise; 4+ books = "mega sharp" signal.
-- **Never chase steam:** if the book already moved, you're entering at the new market price, not the edge.
+- **Never bet a move that already happened:** you're entering at the new market price, not the edge.
 - **Late moves carry more weight:** moves in the final 2–3 hours before game time reflect higher limits and fresher info.
 - **Head fakes:** sharps make small bets to move a line, then bet the other side when limits rise. Move followed by reversal = manipulation, not signal.
 - **Underdog/under value:** public systematically overweights favorites and overs — sharps consistently find value on dogs and unders.
