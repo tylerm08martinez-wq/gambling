@@ -1,5 +1,7 @@
 # Capture Closing Lines At The Close, Not After The Game
 
+> Partly superseded by ADR 0012: the feed does keep dated pre-game quotes after a game, so a missed capture can be recovered.
+
 Closing lines are snapshotted from the live market in the minutes before first pitch by a short-interval job, and every stored close records **when** it was taken. Post-game backfill remains only as a fallback, and never overwrites a captured snapshot.
 
 **Context:** `backfill-clv` reconstructs closes *after* settlement — a 2026-07-19 pick was backfilled on 2026-07-25. Two failures compound there. **Coverage:** once the game is over the prop market is usually gone, so most picks never receive a close at all; Measured CLV sits at 22% against the 90% GLOSSARY.md requires before ROI is mature. **Vintage:** `bettingpros.fetch_offer_ladder` takes no timestamp and exposes no "closing" flag, so on the occasions it does return something for a finished game, nothing distinguishes a true close from a stale or reopened line — it is recorded as "the close" regardless.

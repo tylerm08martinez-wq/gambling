@@ -47,7 +47,8 @@ else
   # Read the date inside the file, not its mtime: a git pull resets the mtime, which hid
   # the 2026-12-20 outage from this check for a week.
   if ! python3 scripts/check_heartbeat.py --max-age 1; then
-    echo "   → was the Mac awake between 9am and 5pm AZ? check scripts/.run-daily-picks.log,"
+    echo "   → runs stopped: was the Mac awake between 9am and 5pm AZ? closes missing: run"
+    echo "     tracker.py backfill-clv --days 14 to see why. Log: scripts/.run-daily-picks.log,"
     echo "     then: bash scripts/run-daily-picks.sh --check"
   fi
 fi

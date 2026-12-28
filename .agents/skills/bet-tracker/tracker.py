@@ -9,6 +9,7 @@ Usage:
 """
 
 import json
+import os
 import sys
 import re
 import argparse
@@ -17,7 +18,7 @@ import time
 import unicodedata
 import urllib.request
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional, NamedTuple
 
@@ -2074,44 +2075,75 @@ def cmd_resolve(args):
 
 
 def cmd_backfill_clv(args):
-    """Backfill realized CLV on settled MLB, NBA and NFL player props from their
-    BettingPros consensus close (residential IP only — BettingPros 403s datacenter, ADR 0006). Matching lives in
-    clv_fetch (fetch + two-way ladder match); the de-vig + write lives in clv_backfill. A
-    pick with no matchable close stays Unmeasured (null clv) — never fabricated."""
-    # Running tracker.py as a script already puts its dir on sys.path[0]; clv_fetch also
-    # self-adds its directory on import, so a plain import resolves both siblings.
-    import clv_fetch
+    """Fill realized CLV on settled picks, and closes on V3 observations, that have none
+    (residential IP only, ADR 0006).
+
+    A close captured before the game wins. Otherwise the close is read back from the
+    feed's frozen quotes, each proven pre-game by its timestamp (frozen_close, ADR 0012).
+    A measured value is never overwritten without --force. No usable close = Unmeasured."""
+    import bettingpros
     import clv_backfill
-
     import close_capture
+    import frozen_close
+    import v3_scan
 
+    since = args.date or None
+    if args.days:
+        since = (datetime.now(close_capture.AZ).date() - timedelta(days=args.days)).isoformat()
     picks = load_picks()
-    # Captured-at-the-close snapshots win over a post-hoc fetch. A snapshot taken minutes
-    # before first pitch is a real closing line with a recorded timestamp; the live
-    # fallback is whatever the endpoint happens to serve now, of unknown vintage, and is
-    # usually gone entirely once the game is over.
+    # Settled only: an open pick's snapshot may still be replaced by a later, better one,
+    # and a measured value is never revisited.
+    pool = [p for p in picks if p.get("result") in ("win", "loss", "push")
+            and (not args.date or p.get("date") == args.date)
+            and (since is None or (p.get("date") or "") >= since)]
+
     snaps = close_capture.load_snapshots()
-    closes = {pid: s for pid, s in snaps.items()
-              if args.date is None or args.date == "" or
-              next((p.get("date") for p in picks if p.get("id") == pid), None) == args.date}
-    if closes:
-        print(f"ℹ️  Using {len(closes)} captured closing snapshot(s).")
-    live = clv_fetch.build_closes_live(picks, tracker=sys.modules[__name__],
-                                       force=args.force, only_date=args.date or None)
-    for pid, info in live.items():
-        closes.setdefault(pid, info)          # never overwrite a captured close
-    if not closes:
-        print("ℹ️  No closing lines matched (no eligible settled props, or markets dropped post-game).")
+    todo = {p["id"]: p for p in pool if args.force or p.get("clv_devig") is None}
+    n = clv_backfill.backfill_picks([p for i, p in todo.items() if i in snaps], snaps, force=True)
+    print(f"ℹ️  {n} pick(s) filled from closes captured before the game.")
+
+    frozen, missed, stopped = frozen_close.closes_for_picks(
+        pool, tracker=sys.modules[__name__], bp=bettingpros)
+    # force: a pick can carry a hand-typed closing_line with no de-vigged CLV. The
+    # two-sided close replaces it; closes_for_picks never returns a measured pick.
+    n += clv_backfill.backfill_picks([p for p in pool if p["id"] in frozen], frozen, force=True)
+    # Some early picks have odds nobody can parse, so even a good close gives no CLV.
+    for pid in [i for i in frozen if todo[i].get("clv_devig") is None]:
+        del frozen[pid]
+        missed[pid] = "the pick's own odds can't be read"
+    for pid, info in frozen.items():
+        pick = todo[pid]
+        print(f"  {pid}: close {pick['closing_line']} → CLV {fmt_clv(pick['clv'])}")
+    for pid, why in missed.items():
+        print(f"  ·  {pid}: unmeasured — {why}")
+
+    updates = {}
+    obs_path = close_capture.OBSERVATIONS_FILE
+    if stopped is None and not args.date and os.path.exists(obs_path):
+        updates, stopped = frozen_close.closes_for_observations(
+            v3_scan.load_store(obs_path), bp=bettingpros, since=since)
+        print(f"ℹ️  {len(updates)} V3 observation(s) got a missing close.")
+    if stopped:
+        print(f"⚠️  Stopped early: {stopped}. The rest is retried next run.")
+
+    if not args.apply:
+        print(f"\n[dry-run] would backfill {n} pick(s). Re-run with --apply to write.")
         return
-    n = clv_backfill.backfill_picks(picks, closes, force=args.force)
-    for p in picks:
-        if p["id"] in closes and p.get("clv") is not None:
-            print(f"  {p['id']}: close {p['closing_line']} → CLV {fmt_clv(p['clv'])}")
-    if args.apply and n:
-        save_picks(picks)
+    if updates:
+        close_capture.save_observation_closes(obs_path, updates)
+    if n:
+        # Reading the feed can take minutes, and capture-closes or a session may have
+        # written meanwhile. Put only our CLV fields onto what is on disk now.
+        done = {i: p for i, p in todo.items() if p.get("clv_devig") is not None}
+        latest = load_picks()
+        for p in latest:
+            if p["id"] in done:
+                p.update({k: done[p["id"]].get(k) for k in
+                          ("closing_line", "clv", "clv_devig", "clv_pct_pts")})
+        # Keep where each close came from next to the captured ones.
+        close_capture.save_snapshots({**frozen, **close_capture.load_snapshots()})
+        save_picks(latest)
         print(f"\n✅ Backfilled {n} pick(s) — picks.json written.")
-    else:
-        print(f"\n[dry-run] would backfill {n} pick(s). Re-run with --apply to write picks.json.")
 
 
 def cmd_capture_closes(args):
@@ -2365,11 +2397,14 @@ def main():
                        help="Game start time in Arizona time, e.g. '5:10 PM' or '1:05 PM'")
 
     bf_p = sub.add_parser("backfill-clv",
-                          help="Backfill realized CLV on settled MLB/NBA/NFL props from BettingPros consensus close (residential IP)")
+                          help="Fill missing closes on settled picks and V3 observations (residential IP)")
     bf_p.add_argument("--apply", action="store_true", help="write picks.json back (default: dry-run)")
-    bf_p.add_argument("--force", action="store_true", help="overwrite an existing closing_line/clv")
+    bf_p.add_argument("--force", action="store_true", help="also re-apply closes captured before the game to picks already measured")
     bf_p.add_argument("--date", default="", help="only backfill picks on this date (YYYY-MM-DD); "
-                      "the daily routine passes yesterday so it never rescans all history")
+                      "picks only, not V3 observations")
+    bf_p.add_argument("--days", type=int, default=0,
+                      help="only the last N days, V3 observations included (the daily run "
+                      "uses this); default is all history")
 
     res_p = sub.add_parser("resolve", help="Record a result for an open pick")
     res_p.add_argument("id", help="Pick ID")

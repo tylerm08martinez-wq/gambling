@@ -192,25 +192,25 @@ if ! runner_host_ok; then
   echo "ℹ️  scripts/runner-host now names another machine — standing down." | tee -a "$LOG"; exit 0
 fi
 
-# Backfill realized CLV on YESTERDAY's now-settled player props from the BettingPros
-# consensus close. This MUST run here (residential IP) — BettingPros 403s the datacenter,
-# so it can't live in the nightly cloud resolver (ADR 0006). The nightly resolver settled
-# yesterday's picks at 11pm; their closing lines are now frozen and matchable. Idempotent:
-# only fills picks with a null closing_line, leaves un-matchable ones Unmeasured.
-YESTERDAY="$(TZ='MST7' date -v-1d +%F 2>/dev/null || TZ='MST7' date -d 'yesterday' +%F)"
-echo "ℹ️  Backfilling realized CLV for $YESTERDAY..." | tee -a "$LOG"
-if python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
-     backfill-clv --date "$YESTERDAY" --apply 2>&1 | tee -a "$LOG" | grep -q "Backfilled"; then
+# Fill in closing lines for the last few days: picks settled overnight, plus anything a
+# sleeping machine or a refused request missed. Needs this residential IP (ADR 0006), so
+# it can't live in the nightly cloud resolver. Only fills gaps, so re-running is safe.
+echo "ℹ️  Filling missing closing lines (last 5 days)..." | tee -a "$LOG"
+BACKFILL_OUT="$(python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
+     backfill-clv --days 5 --apply 2>&1)" \
+  || notify_failure "⚠️ Daily Bet Picks: filling in closing lines crashed. The picks run continues. See scripts/.run-daily-picks.log."
+printf '%s\n' "$BACKFILL_OUT" | tee -a "$LOG"
+if [[ "$BACKFILL_OUT" == *Backfilled* ]]; then
   # closing_lines.json rides along: capture-closes writes it locally every ~15 min but
   # deliberately doesn't commit (that cadence would be commit spam), so this is where
   # the captured closes get durably recorded alongside the CLV they produced.
   git add .agents/skills/bet-tracker/picks.json .agents/skills/bet-tracker/closing_lines.json
-  git commit -m "chore: backfill realized CLV for $YESTERDAY" 2>&1 | tee -a "$LOG" || true
+  git commit -m "chore: backfill realized CLV ($TODAY)" 2>&1 | tee -a "$LOG" || true
   # Push failures used to be swallowed by `|| true`, which stranded the 2026-07-16 and
   # 2026-07-19 CLV commits on local main for over a week while the dashboard — which
   # reads origin/main via the GitHub Contents API — served stale CLV. Alert instead.
   if ! git push origin main 2>&1 | tee -a "$LOG"; then
-    notify_failure "⚠️ Daily Bet Picks: CLV backfill for $YESTERDAY committed locally but PUSH FAILED on $(hostname). Dashboard is serving stale CLV until this is pushed."
+    notify_failure "⚠️ Daily Bet Picks: CLV backfill committed locally but PUSH FAILED on $(hostname). Dashboard is serving stale CLV until this is pushed."
   fi
 fi
 

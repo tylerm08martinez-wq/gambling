@@ -199,6 +199,28 @@ class TestHeartbeat(unittest.TestCase):
                     self.assertIsNone(hb.age_days(p, dt.date(2026, 12, 27)))
 
 
+    def test_closes_that_stop_arriving_raise_the_alarm(self):
+        today = dt.date(2026, 12, 14)                                   # a Monday
+        def rows(n, closed, date="2026-12-10"):
+            return {"observations": [{"scan_date": date, "close": {"x": 1} if i < closed else None}
+                                     for i in range(n)]}
+        with tempfile.TemporaryDirectory() as t:
+            obs, status = Path(t) / "o.json", Path(t) / "s.json"
+            def missing(data):
+                obs.write_text(json.dumps(data))
+                return hb.closes_missing(obs, today)
+            self.assertEqual(missing(rows(20, 1)), (1, 20))
+            self.assertIsNone(missing(rows(20, 15)))
+            self.assertIsNone(missing(rows(4, 0)))                      # too few to judge
+            self.assertIsNone(missing(rows(20, 0, date="2026-12-13")))  # not filled in yet
+            self.assertIsNone(hb.closes_missing(Path(t) / "absent.json", today))
+            obs.write_text(json.dumps(rows(20, 1)))
+            for day, code in ((14, 1), (15, 0)):                        # Monday, then Tuesday
+                status.write_text(json.dumps({"date": f"2026-12-{day}"}))
+                self.assertEqual(hb.main(["--alarm", "--status", str(status), "--observations",
+                                          str(obs), "--today", f"2026-12-{day}"]), code)
+
+
 class TestInstalledFiles(unittest.TestCase):
     def test_launchd_jobs_keep_the_mac_awake_and_run_existing_scripts(self):
         plists = sorted((SCRIPTS / "launchd").glob("*.plist"))

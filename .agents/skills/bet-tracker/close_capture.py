@@ -2,6 +2,9 @@
 
 WHY THIS EXISTS
 ---------------
+(ADR 0012, 2026-12-27: the feed turned out to keep dated pre-game quotes after a game, so
+frozen_close.py now fills what this misses. A close captured here still wins.)
+
 `backfill-clv` fetches whatever BettingPros is serving *after* the game — sometimes
 days after (a 2026-07-19 pick was backfilled on 2026-07-25). That has two failures
 that compound:
