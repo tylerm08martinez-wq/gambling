@@ -46,6 +46,17 @@ def closes_missing(path, today, days=7, least=10):
     return (got, len(recent)) if len(recent) >= least and got * 2 < len(recent) else None
 
 
+def trial_result(path, today):
+    """The V3 trial's verdict once it has one (ADR 0014). Loaded here, and any failure
+    ignored, so a problem with the trial can't stop the alarm about missing runs."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import v3_trial
+        return v3_trial.finished_notice(path, today)
+    except Exception:                                # noqa: BLE001
+        return None
+
+
 def alarm_due(age):
     return age is None or (age >= 2 and (age - 2) % 7 == 0)
 
@@ -72,6 +83,10 @@ def main(argv=None):
         print(f"🚨 [gambling] closing lines are not being recorded: only {missing[0]} of "
               f"{missing[1]} recent V3 candidates have one.")
         # Nightly alarm: Mondays only, for the same reason as above.
+        bad = bad or not args.alarm or args.today.weekday() == 0
+    trial = trial_result(args.observations, args.today)
+    if trial:
+        print(f"🚨 [gambling] {trial}")
         bad = bad or not args.alarm or args.today.weekday() == 0
     return 1 if bad else 0
 
