@@ -14,6 +14,7 @@ import os
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,7 +30,7 @@ def _exe(path, body):
     path.chmod(path.stat().st_mode | stat.S_IEXEC)
 
 
-@unittest.skipUnless(shutil.which("flock") and shutil.which("bash"), "needs flock + bash")
+@unittest.skipUnless(shutil.which("perl") and shutil.which("bash"), "needs perl + bash")
 class TestCaptureClosesLock(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -125,22 +126,25 @@ class TestDailyRunLockSections(unittest.TestCase):
         self.assertNotIn("exit", v3_takes[0])
         self.assertTrue(v3_takes[0].strip().startswith("if tracker_lock_take"))
 
-    @unittest.skipUnless(shutil.which("flock") and shutil.which("bash"), "needs flock + bash")
+    @unittest.skipUnless(shutil.which("perl") and shutil.which("bash"), "needs perl + bash")
     def test_take_holds_the_lock_and_release_frees_it(self):
         text = DAILY.read_text()
         funcs = []
-        for name in ("tracker_lock_take", "tracker_lock_release"):
+        for name in ("lock_fd9", "tracker_lock_take", "tracker_lock_release"):
             start = text.index(f"{name}() {{")
             end = text.index("\n}\n", start) + 3
             funcs.append(text[start:end])
         tmp = Path(tempfile.mkdtemp())
         try:
+            # Probe from a separate process, as capture-closes.sh would.
+            probe = (f"{sys.executable} -c 'import fcntl; "
+                     f"fcntl.flock(open(\"{tmp}/.tracker.lock\", \"w\"), fcntl.LOCK_EX | fcntl.LOCK_NB)' 2>/dev/null")
             script = "\n".join([
                 f'TRACKER_LOCK="{tmp}/.tracker.lock"', f'LOG="{tmp}/log"', *funcs,
                 'tracker_lock_take "test" || exit 3',
-                'flock -n "$TRACKER_LOCK" true && echo LEAKED || echo HELD',
+                f'{probe} 9>&- && echo LEAKED || echo HELD',
                 "tracker_lock_release",
-                'flock -n "$TRACKER_LOCK" true && echo FREE || echo STUCK',
+                f'{probe} && echo FREE || echo STUCK',
             ])
             r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30)
             self.assertEqual(r.returncode, 0, r.stderr)

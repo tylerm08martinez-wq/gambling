@@ -6,13 +6,12 @@
 # closest to first pitch, so games starting at 10:40am and 7:10pm are both caught
 # without needing a schedule per game.
 #
-# HOME PC ONLY: BettingPros 403s datacenter IPs (ADR 0006), same constraint as the
+# HOME IP ONLY: BettingPros 403s datacenter IPs (ADR 0006), same constraint as the
 # morning picks run.
 #
-# SCHEDULE (crontab on the home PC, inside the "# >>> spacewalk jobs" block, which sets
-# SHELL and PATH; added #107). Every 15 minutes; the 08:00-21:59 AZ window below
-# makes the off-hours passes no-ops:
-#   */15 * * * * /bin/bash /Users/tylermartinez/Projects/gambling/scripts/capture-closes.sh >> /Users/tylermartinez/.local/state/spacewalk/capture-closes.log 2>&1
+# SCHEDULE: every 15 minutes, on the machine named in scripts/runner-host. On the Mac
+# that is launchd (scripts/launchd/, installed by scripts/install-mac-jobs.sh); on the PC
+# it is the crontab. The 08:00-21:59 AZ window below makes off-hours passes no-ops.
 #
 # Covers MLB, NBA and NFL player props (#107), MLB/NBA/NFL game lines and every V3
 # observation (#109). Observation closes are written onto the rows of
@@ -28,6 +27,11 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR" || exit 1
+
+if [ -f scripts/runner-host ] \
+   && [ "$(grep -v '^#' scripts/runner-host | tr -d '[:space:]')" != "$(uname -s)" ]; then
+  exit 0   # another machine has this job
+fi
 
 LOG="$PROJECT_DIR/scripts/.capture-closes.log"
 
@@ -45,17 +49,15 @@ fi
 # file mid-pull/commit would race it. Skip this pass rather than wait: the next one is
 # 15 minutes away and the 45-minute window still covers the same games. A skip is not
 # a failure, so it neither writes nor clears the .CAPTURE-FAILED sentinel. The lock is
-# held until this script exits. No flock (stock macOS) = run unlocked, as before.
+# held until this script exits. perl because macOS has no flock(1) or timeout(1).
 LOCK="$PROJECT_DIR/scripts/.tracker.lock"
-if command -v flock >/dev/null 2>&1; then
-  exec 9>"$LOCK"
-  if ! flock -n 9; then
-    echo "=== $(TZ='MST7' date '+%Y-%m-%d %H:%M') capture-closes skipped: scripts/.tracker.lock held (daily run pulling/committing) ===" >> "$LOG"
-    exit 0
-  fi
+exec 9>"$LOCK"
+if ! perl -e 'use Fcntl ":flock"; open(my $f, ">&=", 9) or exit 1; exit(flock($f, LOCK_EX|LOCK_NB) ? 0 : 1)'; then
+  echo "=== $(TZ='MST7' date '+%Y-%m-%d %H:%M') capture-closes skipped: scripts/.tracker.lock held (daily run pulling/committing) ===" >> "$LOG"
+  exit 0
 fi
 
-out=$(timeout 300 python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
+out=$(perl -e 'alarm shift; exec @ARGV or exit 127' 300 python3 "$PROJECT_DIR/.agents/skills/bet-tracker/tracker.py" \
         capture-closes --window-minutes 45 --apply 2>&1)
 rc=$?
 

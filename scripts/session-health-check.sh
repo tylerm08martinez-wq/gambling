@@ -20,9 +20,6 @@ cd "$(git rev-parse --show-toplevel 2>/dev/null)" 2>/dev/null || exit 0
 STATUS="scripts/.last-run-status.json"
 SENTINEL="scripts/.LAST-RUN-FAILED"
 PICKS=".agents/skills/bet-tracker/picks.json"
-STALE_HOURS=36          # ~1.5 daily cycles: one missed morning is noise, two is a fault
-
-now=$(date +%s)
 
 # 1. An explicit failure from the last run always wins.
 if [ -f "$SENTINEL" ]; then
@@ -47,13 +44,20 @@ if [ ! -f "$STATUS" ]; then
   echo "   not completed successfully since the heartbeat was added. First clean run"
   echo "   will create it."
 else
-  mtime=$(stat -c %Y "$STATUS" 2>/dev/null || stat -f %m "$STATUS" 2>/dev/null || echo 0)
-  age_h=$(( (now - mtime) / 3600 ))
-  if [ "$mtime" -gt 0 ] && [ "$age_h" -ge "$STALE_HOURS" ]; then
-    echo "⚠️  [gambling] daily picks heartbeat is ${age_h}h old (threshold ${STALE_HOURS}h)."
-    echo "   Last: $(head -c 200 "$STATUS")"
-    echo "   → is the PC awake at 9am AZ? check scripts/.run-daily-picks.log"
+  # Read the date inside the file, not its mtime: a git pull resets the mtime, which hid
+  # the 2026-12-20 outage from this check for a week.
+  if ! python3 scripts/check_heartbeat.py --max-age 1; then
+    echo "   → was the Mac awake between 9am and 5pm AZ? check scripts/.run-daily-picks.log,"
+    echo "     then: bash scripts/run-daily-picks.sh --check"
   fi
+fi
+
+# The scheduled jobs exist only on the machine named in scripts/runner-host.
+if [ "$(uname -s)" = "Darwin" ] && grep -q '^Darwin' scripts/runner-host 2>/dev/null; then
+  for job in com.tyler.daily-picks com.tyler.capture-closes; do
+    launchctl list "$job" >/dev/null 2>&1 \
+      || echo "🚨 [gambling] $job is not scheduled → bash scripts/install-mac-jobs.sh"
+  done
 fi
 
 # 3. Unpushed commits mean the dashboard is serving stale data — this stranded two CLV
