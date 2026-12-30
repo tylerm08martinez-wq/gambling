@@ -21918,7 +21918,58 @@
    "quote_updated": "2026-12-29 15:55:14",
    "quote_age_min": 5.1,
    "benchmark_max_age_min": 11.5,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2026-12-30T02:19:41.684617+00:00",
+     "minutes_before_start": 40.3,
+     "vintage": "pre-close",
+     "line": 5.5,
+     "odds_side": -120,
+     "odds_other": -110,
+     "fair_p": 0.5101214574898786,
+     "quote_updated": "2026-12-30 02:14:54",
+     "source": "bettingpros_consensus"
+    },
+    "exchange": {
+     "captured_at": "2026-12-30T02:19:41.684617+00:00",
+     "minutes_before_start": 40.3,
+     "vintage": "pre-close",
+     "line": 5.5,
+     "fair_p": 0.509433962264151,
+     "fair_other": 0.4905660377358491,
+     "operators": [
+      60,
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 60,
+       "odds_side": -104,
+       "odds_other": 100,
+       "updated": "2026-12-30 02:11:13"
+      },
+      {
+       "book_id": 68,
+       "odds_side": -108,
+       "odds_other": 100,
+       "updated": "2026-12-30 02:06:18"
+      },
+      {
+       "book_id": 75,
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2026-12-30 02:05:41"
+      }
+     ],
+     "source": "exchange_benchmark"
+    },
+    "side": "Under",
+    "captured_at": "2026-12-30T02:19:41.684617+00:00",
+    "minutes_before_start": 40.3
+   },
+   "realized_clv_exchange_frac": -0.027444,
+   "realized_clv_retail_frac": -0.026132
   }
  ]
 }
