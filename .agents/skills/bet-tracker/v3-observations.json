@@ -21920,56 +21920,63 @@
    "benchmark_max_age_min": 11.5,
    "close": {
     "retail_consensus": {
-     "captured_at": "2026-12-30T02:19:41.684617+00:00",
-     "minutes_before_start": 40.3,
-     "vintage": "pre-close",
+     "captured_at": "2026-12-30T02:34:45.829259+00:00",
+     "minutes_before_start": 25.2,
+     "vintage": "close",
      "line": 5.5,
-     "odds_side": -120,
-     "odds_other": -110,
-     "fair_p": 0.5101214574898786,
-     "quote_updated": "2026-12-30 02:14:54",
+     "odds_side": -123,
+     "odds_other": -107,
+     "fair_p": 0.5162199424192044,
+     "quote_updated": "2026-12-30 02:33:11",
      "source": "bettingpros_consensus"
     },
     "exchange": {
-     "captured_at": "2026-12-30T02:19:41.684617+00:00",
-     "minutes_before_start": 40.3,
-     "vintage": "pre-close",
+     "captured_at": "2026-12-30T02:34:45.829259+00:00",
+     "minutes_before_start": 25.2,
+     "vintage": "close",
      "line": 5.5,
-     "fair_p": 0.509433962264151,
-     "fair_other": 0.4905660377358491,
+     "fair_p": 0.5143817706387748,
+     "fair_other": 0.48561822936122523,
      "operators": [
+      38,
       60,
       68,
       "polymarket"
      ],
      "quotes_used": [
       {
+       "book_id": 38,
+       "odds_side": -109,
+       "odds_other": 102,
+       "updated": "2026-12-30 02:30:52"
+      },
+      {
        "book_id": 60,
-       "odds_side": -104,
-       "odds_other": 100,
-       "updated": "2026-12-30 02:11:13"
+       "odds_side": -115,
+       "odds_other": 102,
+       "updated": "2026-12-30 02:26:38"
       },
       {
        "book_id": 68,
        "odds_side": -108,
-       "odds_other": 100,
-       "updated": "2026-12-30 02:06:18"
+       "odds_other": 104,
+       "updated": "2026-12-30 02:21:05"
       },
       {
        "book_id": 75,
        "odds_side": -108,
        "odds_other": 104,
-       "updated": "2026-12-30 02:05:41"
+       "updated": "2026-12-30 02:32:02"
       }
      ],
      "source": "exchange_benchmark"
     },
     "side": "Under",
-    "captured_at": "2026-12-30T02:19:41.684617+00:00",
-    "minutes_before_start": 40.3
+    "captured_at": "2026-12-30T02:34:45.829259+00:00",
+    "minutes_before_start": 25.2
    },
-   "realized_clv_exchange_frac": -0.027444,
-   "realized_clv_retail_frac": -0.026132
+   "realized_clv_exchange_frac": -0.017998,
+   "realized_clv_retail_frac": -0.014489
   }
  ]
 }
