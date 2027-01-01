@@ -10908,5 +10908,144 @@
     "line_num": 7.5,
     "prop_result": null,
     "prop_margin": null
+  },
+  {
+    "id": "20270101-nba-v1-derric-prop",
+    "date": "2027-01-01",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Derrick White Under 5.5 Assists (BOS @ UTH)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "+106 @ BetRivers",
+    "units": 1,
+    "score": 8.0,
+    "primary_edge": "BetRivers pays +106 on the under while every other sportsbook charges -105 to -120 at the same number: +106 needs 48.5%, exchanges say 51.2% (+5.5% EV), and the projection (5) and season record (19 of 32 under) agree",
+    "primary_edge_type": "quant_convergence",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 28370 market 151 (assists)",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Under 5.5: BetRivers +106 (upd 15:57 UTC) vs Fanatics -105, Caesars -109, FanDuel -110, Hard Rock -110, DraftKings -114, Betr -116, theScore -120. De-vigged under across the other sportsbooks: median 49.4%"
+      },
+      {
+        "category": "exchange_price",
+        "source": "tracker.py exchange check (Kalshi, Polymarket US)",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Exchange fair for Under 5.5 is 51.2%; +106 needs 48.5% (+5.5%). Kalshi's own book at 16:03 UTC: 6+ assists 48/49 cents, so the under is about 51.5%"
+      },
+      {
+        "category": "quant_model",
+        "source": "BettingPros projection",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Projection 5 assists, recommends the under. Under hit in 6 of last 10 and 19 of 32 this season; over hit in 3 of last 5"
+      },
+      {
+        "category": "injury_report",
+        "source": "NBA official injury report 01/01/27 11:00 AM ET",
+        "status": "usable",
+        "freshness": "2027-01-01 11:00 ET",
+        "detail": "BOS: Tatum questionable (rest), Robinson questionable (rest), Carter doubtful. White had 7+ assists in both games Tatum missed this season (average 8.0)"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "exchange_check": {
+      "ok": true,
+      "fair_p": 0.5119,
+      "entry_p": 0.4854,
+      "clv_pct": 5.45,
+      "operators": [
+        68,
+        "polymarket"
+      ],
+      "reason": "exchange check: +106 needs 48.5%, exchanges say 51.2% (+5.5%)"
+    },
+    "game_time": "7:30 PM AZ",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 5.5,
+    "prop_result": null,
+    "prop_margin": null
+  },
+  {
+    "id": "20270101-nba-v1-naji-prop",
+    "date": "2027-01-01",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Naji Marshall Under 3.5 Rebounds (DAL @ HOU)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "-106 @ BetRivers",
+    "units": 1,
+    "score": 7.4,
+    "primary_edge": "BetRivers is the cheapest sportsbook on the under at the same number: -106 needs 51.5%, exchanges say 54.4% (+5.7% EV), and the projection (3) and last 10 games (7 of 10 under) agree",
+    "primary_edge_type": "quant_convergence",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 28369 market 157 (rebounds)",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Under 3.5: BetRivers -106 (upd 15:53 UTC) vs BetMGM -120, Caesars -125, Hard Rock -125, DraftKings -126, Betr -133, Fanatics -135, Fliff -135. De-vigged under across the other sportsbooks: median 52.1%"
+      },
+      {
+        "category": "exchange_price",
+        "source": "tracker.py exchange check (Novig, Kalshi, Polymarket US)",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Exchange fair for Under 3.5 is 54.4%; -106 needs 51.5% (+5.7%). Kalshi's own book at 16:03 UTC: 4+ rebounds 46/47 cents, so the under is about 53.5%"
+      },
+      {
+        "category": "quant_model",
+        "source": "BettingPros projection",
+        "status": "usable",
+        "freshness": "2027-01-01 16:04 UTC",
+        "detail": "Projection 3 rebounds, recommends the under. Under hit in 7 of last 10 and 19 of 27 this season"
+      },
+      {
+        "category": "injury_report",
+        "source": "NBA official injury report 01/01/27 11:00 AM ET",
+        "status": "usable",
+        "freshness": "2027-01-01 11:00 ET",
+        "detail": "DAL: Washington, Lively, Irving out; Flagg, Gafford, Martin doubtful. Marshall may play more than usual. Under hit in 6 of 8 games without Washington; only 1 game without Flagg (4 rebounds)"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "exchange_check": {
+      "ok": true,
+      "fair_p": 0.5439,
+      "entry_p": 0.5146,
+      "clv_pct": 5.7,
+      "operators": [
+        60,
+        68,
+        "polymarket"
+      ],
+      "reason": "exchange check: -106 needs 51.5%, exchanges say 54.4% (+5.7%)"
+    },
+    "game_time": "6:30 PM AZ",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 3.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
