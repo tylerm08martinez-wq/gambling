@@ -10837,5 +10837,76 @@
     "line_num": 9.5,
     "prop_result": "10 points",
     "prop_margin": 0.5
+  },
+  {
+    "id": "20261231-nba-v1-josh-prop",
+    "date": "2026-12-31",
+    "model": "v1-trends",
+    "sport": "NBA",
+    "bet": "Josh Hart Under 7.5 Rebounds (NYK @ PHO)",
+    "bet_type": "prop",
+    "bet_type_source": "declared",
+    "line": "-107 @ DraftKings",
+    "units": 1,
+    "score": 7.4,
+    "primary_edge": "DraftKings is the cheapest sportsbook on the under at the same number: -107 needs 51.7%, exchanges say 54.3% (+5.0% EV), and the projection (7) and season record (18 of 28 under) agree",
+    "primary_edge_type": "quant_convergence",
+    "source_evidence": [
+      {
+        "category": "prop_line_data",
+        "source": "BettingPros /offers NBA event 28364 market 157 (rebounds)",
+        "status": "usable",
+        "freshness": "2027-01-01 00:57 UTC",
+        "detail": "Under 7.5: DraftKings -107 (upd 00:46 UTC) vs Caesars -120, BetMGM -120, theScore -120, Betr -123, Fanatics -125, Hard Rock -125, Fliff -135, BetRivers -137. De-vigged under across those 8 sportsbooks: median 52.0%"
+      },
+      {
+        "category": "exchange_price",
+        "source": "tracker.py exchange check (Novig, Kalshi, Polymarket, ProphetX)",
+        "status": "usable",
+        "freshness": "2027-01-01 00:57 UTC",
+        "detail": "Exchange fair for Under 7.5 is 54.3%; -107 needs 51.7% (+5.04%)"
+      },
+      {
+        "category": "quant_model",
+        "source": "BettingPros projection",
+        "status": "usable",
+        "freshness": "2027-01-01 00:56 UTC",
+        "detail": "Projection 7 rebounds, recommends the under. Under hit in 7 of last 10 and 18 of 28 this season; over hit in 3 of last 5"
+      },
+      {
+        "category": "injury_report",
+        "source": "NBA official injury report 12/31/26 07:45 PM ET",
+        "status": "usable",
+        "freshness": "2026-12-31 19:45 ET",
+        "detail": "NYK: Anunoby, McBride, Shamet, Diawara out, Brunson available. PHX: Brooks, Williams, Peat out, Murray questionable. The rebound line opened at 6.5 and is now 7.5"
+      }
+    ],
+    "validation_status": "passed",
+    "validation_notes": [],
+    "exchange_check": {
+      "ok": true,
+      "fair_p": 0.543,
+      "entry_p": 0.5169,
+      "clv_pct": 5.04,
+      "operators": [
+        38,
+        60,
+        68,
+        "polymarket"
+      ],
+      "reason": "exchange check: -107 needs 51.7%, exchanges say 54.3% (+5.0%)"
+    },
+    "game_time": "7:00 PM AZ",
+    "result": null,
+    "units_won_lost": null,
+    "closing_line": null,
+    "clv": null,
+    "clv_devig": null,
+    "clv_pct_pts": null,
+    "final_score": null,
+    "game_margin": null,
+    "line_num": 7.5,
+    "prop_result": null,
+    "prop_margin": null
   }
 ]
