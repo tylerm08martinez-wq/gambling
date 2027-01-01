@@ -22641,44 +22641,37 @@
      "source": "bettingpros_consensus"
     },
     "exchange": {
-     "captured_at": "2027-01-01T01:20:35.552690+00:00",
-     "minutes_before_start": 39.4,
-     "vintage": "pre-close",
+     "captured_at": "2027-01-01T01:55:26.281271+00:00",
+     "minutes_before_start": 4.6,
+     "vintage": "close",
      "line": 13.5,
-     "fair_p": 0.5539749282823123,
-     "fair_other": 0.44602507171768774,
+     "fair_p": 0.5930136511578704,
+     "fair_other": 0.4069863488421296,
      "operators": [
-      38,
       68,
       "polymarket"
      ],
      "quotes_used": [
       {
-       "book_id": 38,
-       "odds_side": -132,
-       "odds_other": 122,
-       "updated": "2027-01-01 01:18:57"
-      },
-      {
        "book_id": 68,
-       "odds_side": -127,
-       "odds_other": 122,
-       "updated": "2027-01-01 01:19:25"
+       "odds_side": -156,
+       "odds_other": 144,
+       "updated": "2027-01-01 01:52:10"
       },
       {
        "book_id": 75,
-       "odds_side": -127,
-       "odds_other": 122,
-       "updated": "2027-01-01 01:09:41"
+       "odds_side": -150,
+       "odds_other": 138,
+       "updated": "2027-01-01 01:46:30"
       }
      ],
      "source": "exchange_benchmark"
     },
     "side": "Under",
-    "captured_at": "2027-01-01T01:20:35.552690+00:00",
-    "minutes_before_start": 39.4
+    "captured_at": "2027-01-01T01:55:26.281271+00:00",
+    "minutes_before_start": 4.6
    },
-   "realized_clv_exchange_frac": -0.002845,
+   "realized_clv_exchange_frac": 0.067425,
    "realized_clv_retail_frac": -0.042705
   },
   {
@@ -22714,55 +22707,48 @@
    "benchmark_max_age_min": 12.2,
    "close": {
     "retail_consensus": {
-     "captured_at": "2027-01-01T01:20:35.552690+00:00",
-     "minutes_before_start": 39.4,
-     "vintage": "pre-close",
+     "captured_at": "2027-01-01T01:55:26.281271+00:00",
+     "minutes_before_start": 4.6,
+     "vintage": "close",
      "line": 3.5,
      "odds_side": -118,
      "odds_other": -114,
      "fair_p": 0.5039916972696792,
-     "quote_updated": "2027-01-01 01:18:24",
+     "quote_updated": "2027-01-01 01:55:14",
      "source": "bettingpros_consensus"
     },
     "exchange": {
-     "captured_at": "2027-01-01T01:20:35.552690+00:00",
-     "minutes_before_start": 39.4,
-     "vintage": "pre-close",
+     "captured_at": "2027-01-01T01:55:26.281271+00:00",
+     "minutes_before_start": 4.6,
+     "vintage": "close",
      "line": 3.5,
-     "fair_p": 0.5048543689320388,
-     "fair_other": 0.49514563106796117,
+     "fair_p": 0.5096180697854068,
+     "fair_other": 0.4903819302145932,
      "operators": [
-      38,
       68,
       "polymarket"
      ],
      "quotes_used": [
       {
-       "book_id": 38,
-       "odds_side": -102,
-       "odds_other": -104,
-       "updated": "2027-01-01 01:05:05"
-      },
-      {
        "book_id": 68,
        "odds_side": -104,
        "odds_other": 100,
-       "updated": "2027-01-01 01:19:02"
+       "updated": "2027-01-01 01:47:31"
       },
       {
        "book_id": 75,
-       "odds_side": -104,
-       "odds_other": 100,
-       "updated": "2027-01-01 01:09:42"
+       "odds_side": -108,
+       "odds_other": 104,
+       "updated": "2027-01-01 01:46:32"
       }
      ],
      "source": "exchange_benchmark"
     },
     "side": "Over",
-    "captured_at": "2027-01-01T01:20:35.552690+00:00",
-    "minutes_before_start": 39.4
+    "captured_at": "2027-01-01T01:55:26.281271+00:00",
+    "minutes_before_start": 4.6
    },
-   "realized_clv_exchange_frac": -0.014332,
+   "realized_clv_exchange_frac": -0.005031,
    "realized_clv_retail_frac": -0.016016
   }
  ]

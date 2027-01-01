@@ -1279,16 +1279,16 @@
     "vintage": "close"
   },
   "20261231-nba-v1-josh-prop": {
-    "captured_at": "2026-12-31T18:20:22.215154-07:00",
+    "captured_at": "2026-12-31T18:55:14.740569-07:00",
     "close": {
-      "over": "-111",
-      "under": "-120"
+      "over": "-108",
+      "under": "-121"
     },
     "market": "prop",
-    "minutes_before_start": 39.6,
+    "minutes_before_start": 4.8,
     "side": "under",
     "source": "bettingpros_consensus",
     "start_source": "event_scheduled",
-    "vintage": "pre-close"
+    "vintage": "close"
   }
 }
