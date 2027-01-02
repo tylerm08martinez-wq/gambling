@@ -3204,6 +3204,58 @@
    "errors": [],
    "status": "ok",
    "new_observations": 6
+  },
+  {
+   "scan_date": "2027-01-02",
+   "scanned_at": "2027-01-02T16:04:02Z",
+   "sports": [
+    "NBA",
+    "NFL",
+    "MLB"
+   ],
+   "events_by_sport": {
+    "NBA": 10,
+    "NFL": 2,
+    "MLB": 0
+   },
+   "candidates": 2,
+   "offers_by_market": {
+    "NBA:127": 10,
+    "NBA:128": 10,
+    "NBA:129": 10,
+    "NBA:156": 128,
+    "NBA:157": 125,
+    "NBA:151": 117,
+    "NBA:335": 124,
+    "NBA:336": 127,
+    "NBA:337": 123,
+    "NBA:338": 127,
+    "NFL:1": 2,
+    "NFL:2": 2,
+    "NFL:3": 2,
+    "NFL:103": 4,
+    "NFL:100": 4,
+    "NFL:333": 4,
+    "NFL:104": 33,
+    "NFL:105": 32,
+    "NFL:106": 14,
+    "NFL:107": 15,
+    "NFL:406": 14,
+    "MLB:122": 0,
+    "MLB:175": 0,
+    "MLB:176": 0,
+    "MLB:285": 0,
+    "MLB:405": 0
+   },
+   "requests": 197,
+   "events_started": 0,
+   "markets_scanned": 1025,
+   "markets_with_benchmark": 57,
+   "markets_scored": 55,
+   "fetch_failures": 0,
+   "errors": [],
+   "status": "ok",
+   "new_observations": 2
   }
  ],
  "observations": [
@@ -23386,7 +23438,53 @@
    "quote_updated": "2027-01-01 15:57:09",
    "quote_age_min": 3.3,
    "benchmark_max_age_min": 11.2,
-   "close": null
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2027-01-02T16:03:50.946069+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "odds_side": 105,
+     "odds_other": -140,
+     "fair_p": 0.4554079696394686,
+     "quote_updated": "2027-01-02 02:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2027-01-02T16:03:50.946069+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 5.5,
+     "fair_p": 0.4905660377358491,
+     "fair_other": 0.509433962264151,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 100,
+       "odds_other": -108,
+       "updated": "2027-01-02 02:30:00"
+      },
+      {
+       "book_id": 73,
+       "odds_side": 100,
+       "odds_other": -108,
+       "updated": "2027-01-02 02:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2027-01-02T16:03:50.946069+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.010566,
+   "realized_clv_retail_frac": -0.06186
   },
   {
    "id": "v3obs-fb859a2211f1f7f6",
@@ -23419,6 +23517,118 @@
    "quote_updated": "2027-01-01 15:57:09",
    "quote_age_min": 3.3,
    "benchmark_max_age_min": 11.2,
+   "close": {
+    "retail_consensus": {
+     "captured_at": "2027-01-02T16:03:50.946069+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "odds_side": -110,
+     "odds_other": -120,
+     "fair_p": 0.48987854251012153,
+     "quote_updated": "2027-01-02 02:30:00",
+     "source": "bettingpros_consensus",
+     "method": "frozen"
+    },
+    "exchange": {
+     "captured_at": "2027-01-02T16:03:50.946069+00:00",
+     "minutes_before_start": 0.0,
+     "vintage": "close",
+     "line": 7.5,
+     "fair_p": 0.48561822936122523,
+     "fair_other": 0.5143817706387748,
+     "operators": [
+      68,
+      "polymarket"
+     ],
+     "quotes_used": [
+      {
+       "book_id": 68,
+       "odds_side": 104,
+       "odds_other": -108,
+       "updated": "2027-01-02 02:30:00"
+      },
+      {
+       "book_id": 75,
+       "odds_side": 104,
+       "odds_other": -108,
+       "updated": "2027-01-02 02:30:00"
+      }
+     ],
+     "source": "exchange_benchmark",
+     "method": "frozen"
+    },
+    "side": "Under",
+    "captured_at": "2027-01-02T16:03:50.946069+00:00",
+    "minutes_before_start": 0.0
+   },
+   "realized_clv_exchange_frac": 0.00523,
+   "realized_clv_retail_frac": 0.014049
+  },
+  {
+   "id": "v3obs-ec2392823ec63582",
+   "scan_date": "2027-01-02",
+   "scanned_at": "2027-01-02T16:04:02Z",
+   "sport": "NBA",
+   "event_id": 28375,
+   "event": "DAL @ ATL",
+   "start_utc": "2027-01-03T00:30:00Z",
+   "market_id": 156,
+   "market": "points",
+   "kind": "prop",
+   "participant": "Nickeil Alexander-Walker",
+   "bet": "Nickeil Alexander-Walker Under 22.5 points",
+   "line": 22.5,
+   "side": "Under",
+   "selection": "b",
+   "book_id": 12,
+   "book": "DraftKings",
+   "odds": -110,
+   "p_best": 0.52381,
+   "fair_p": 0.545744,
+   "projected_clv": 0.041874,
+   "gate": 0.03,
+   "units_kelly": 1,
+   "benchmark_operators": [
+    60,
+    "polymarket"
+   ],
+   "quote_updated": "2027-01-02 16:04:34",
+   "quote_age_min": -0.5,
+   "benchmark_max_age_min": -1.0,
+   "close": null
+  },
+  {
+   "id": "v3obs-9d7c8da12ff6550a",
+   "scan_date": "2027-01-02",
+   "scanned_at": "2027-01-02T16:04:02Z",
+   "sport": "NBA",
+   "event_id": 28375,
+   "event": "DAL @ ATL",
+   "start_utc": "2027-01-03T00:30:00Z",
+   "market_id": 156,
+   "market": "points",
+   "kind": "prop",
+   "participant": "Onyeka Okongwu",
+   "bet": "Onyeka Okongwu Over 14.5 points",
+   "line": 14.5,
+   "side": "Over",
+   "selection": "a",
+   "book_id": 18,
+   "book": "BetRivers",
+   "odds": -115,
+   "p_best": 0.534884,
+   "fair_p": 0.551302,
+   "projected_clv": 0.030694,
+   "gate": 0.03,
+   "units_kelly": 1,
+   "benchmark_operators": [
+    60,
+    68
+   ],
+   "quote_updated": "2027-01-02 16:02:51",
+   "quote_age_min": 1.2,
+   "benchmark_max_age_min": 8.7,
    "close": null
   }
  ]
