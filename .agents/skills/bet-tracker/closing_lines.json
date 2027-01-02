@@ -1292,13 +1292,13 @@
     "vintage": "close"
   },
   "20270101-nba-v1-naji-prop": {
-    "captured_at": "2027-01-01T18:05:34.821806-07:00",
+    "captured_at": "2027-01-01T18:25:12.121917-07:00",
     "close": {
-      "over": "+100",
-      "under": "-135"
+      "over": "+105",
+      "under": "-139"
     },
     "market": "prop",
-    "minutes_before_start": 24.4,
+    "minutes_before_start": 4.8,
     "side": "under",
     "source": "bettingpros_consensus",
     "start_source": "event_scheduled",
